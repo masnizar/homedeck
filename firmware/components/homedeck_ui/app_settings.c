@@ -256,6 +256,18 @@ static void hijri_step(lv_event_t *e) {
     save_redraw();
 }
 
+// which way the screen faces: the compass heading of someone looking at it (read on a phone's compass)
+static void dir_step(lv_event_t *e) {
+    settings_t *s = svc_settings();
+    int d = s->screen_dir < 0 ? 0 : s->screen_dir;
+    s->screen_dir = ((d + 5 * (int)(intptr_t)lv_event_get_user_data(e)) % 360 + 360) % 360;
+    save_redraw();
+}
+static void dir_pick(lv_event_t *e) {
+    svc_settings()->screen_dir = (int)(intptr_t)lv_event_get_user_data(e);
+    save_redraw();
+}
+
 static void sec_prayer(lv_obj_t *p) {
     const settings_t *s = svc_settings();
     ui_text_at(p, 20, 18, &font_s, C_MUTED, T("METHOD"));
@@ -264,32 +276,47 @@ static void sec_prayer(lv_obj_t *p) {
         lv_obj_update_layout(c);
         x += lv_obj_get_width(c) + 10;
     }
-    ui_text_at(p, 110, 58, &font_s, C_MUTED, PRAYER_METHOD[s->prayer_method].note);
+    char b[64];
+    snprintf(b, sizeof b, "%s  \xC2\xB7  %s", PRAYER_METHOD[s->prayer_method].note, s->city);
+    ui_text_at(p, 110, 58, &font_s, C_MUTED, b);
     lv_obj_t *r = row(p, 96, IC_SUN, T("Asr"), T("shadow length"));
     chip(r, 380, 14, "Shafi'i", s->asr_factor == 1, asr_click, 1);
     chip(r, 492, 14, "Hanafi", s->asr_factor == 2, asr_click, 2);
-    char b[64];
     snprintf(b, sizeof b, "%d", s->ihtiyat_min);
     r = row(p, 162, IC_TIMER, T("Safety minutes"), T("added to each time (ihtiyat)"));
     stepper(r, b, ihtiyat_step);
     snprintf(b, sizeof b, "%+d", s->hijri_adj);
     r = row(p, 228, IC_MOON_STAR, T("Hijri correction"), T("days, after the moon sighting"));
     stepper(r, b, hijri_step);
+    if (s->screen_dir >= 0) snprintf(b, sizeof b, "%d\xC2\xB0", s->screen_dir);
+    else snprintf(b, sizeof b, "-");
+    r = row(p, 294, IC_COMPASS, T("Screen direction"), T("facing the screen, read a phone compass"));
+    stepper(r, b, dir_step);
+    static const char *const D8[] = {N_("N"), N_("NE"), N_("E"), N_("SE"), N_("S"), N_("SW"), N_("W"), N_("NW")};
+    for (int i = 0, x = 56; i <= 8; i++) {   // quick picks, then +/- 5 degrees; Off = north-up compass
+        int v = i < 8 ? i * 45 : -1;
+        lv_obj_t *c = ui_pill(p, x, 362, i < 8 ? T(D8[i]) : T("Off"), A_SET, s->screen_dir == v ? C_TEXT : C_MUTED);
+        lv_obj_set_style_pad_ver(c, 6, 0);
+        lv_obj_set_style_bg_color(c, s->screen_dir == v ? ui_mix(C_CARD, A_PRAY, 45) : ui_mix(C_CARD, A_SET, 12), 0);
+        lv_obj_add_flag(c, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_set_ext_click_area(c, 4);
+        lv_obj_add_event_cb(c, dir_pick, LV_EVENT_CLICKED, (void *)(intptr_t)v);
+        lv_obj_update_layout(c);
+        x += lv_obj_get_width(c) + 8;
+    }
     int t[PR_N];
     dt_t n = now_local();
     prayer_times(n.y, n.m, n.d, t);
-    lv_obj_t *c = ui_box(p, 16, 310, 578, 92);
+    lv_obj_t *c = ui_box(p, 16, 412, 578, 84);
     lv_obj_set_style_bg_color(c, lv_color_hex(C_CARD2), 0);
     lv_obj_set_style_bg_opa(c, LV_OPA_COVER, 0);
     lv_obj_set_style_radius(c, 14, 0);
     char hm[16];
     for (int i = 0; i < PR_N; i++) {
-        ui_text_at(c, 14 + i * 94, 14, &font_s, C_MUTED, PRAYER[i]);
+        ui_text_at(c, 14 + i * 94, 10, &font_s, C_MUTED, PRAYER[i]);
         fmt_hm(hm, t[i], true);
-        ui_text_at(c, 14 + i * 94, 40, &font_l, C_TEXT, hm);
+        ui_text_at(c, 14 + i * 94, 36, &font_l, C_TEXT, hm);
     }
-    snprintf(b, sizeof b, T("Today in %s"), s->city);
-    ui_text_at(p, 20, 412, &font_s, C_DIM, b);
 }
 
 // ---------- 3: display + time ----------

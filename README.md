@@ -25,7 +25,9 @@ From the simulator (`python sim/build.py --shots`), the same code that runs on t
 | ![Today](docs/screens/home.png) | ![Clock](docs/screens/clock.png) |
 | **Today**: time, Hijri date, next prayer, weather, holidays | **Clock**: world clocks and alarms |
 | ![Prayer times](docs/screens/prayer.png) | ![Calendar](docs/screens/calendar.png) |
-| **Prayer times** with qibla and the next days | **Calendar**: public and school holidays |
+| **Prayer times** with a qibla compass set to the room | **Calendar**: public and school holidays |
+| ![Prayer times in Ramadan](docs/screens/prayer-ramadan.png) | |
+| **In Ramadan**: Imsak with its countdown | |
 | ![Weather](docs/screens/weather.png) | ![Air quality](docs/screens/air.png) |
 | **Weather**: now, 24 hours, 7 days | **Air quality** with haze alert |
 | ![Photo frame](docs/screens/photos.png) | ![Family board](docs/screens/family.png) |
@@ -68,7 +70,7 @@ HomeDeck is its own small operating system for the board: nothing needs a phone 
 | Today (dashboard) | clock, Gregorian + Hijri date, next prayer ring, weather with AQI, next public holidays, prayer strip | sample weather |
 | Clock | big clock, world clocks without daylight saving (Jakarta, Makkah, Dubai, New Delhi); **alarms**: up to 6, a fixed time or minutes before/after a prayer ("20 min before Subuh"), once or on chosen days, chime or azan, Snooze 9 min / Stop on any screen, next alarm on the night clock | real |
 | Calendar | public holidays of the chosen country and state: month grid, Hijri days, weekend by state (Fri-Sat in Kedah, Kelantan, Terengganu), cuti bersama, replacement days, coming up list | real holidays |
-| Prayer times | JAKIM, Kemenag, MUIS or MWL; Shafi'i or Hanafi Asr; safety minutes; bell per prayer, qibla, next 4 days | real |
+| Prayer times | JAKIM, Kemenag, MUIS or MWL; Shafi'i or Hanafi Asr; safety minutes; bell per prayer; Imsak (Subuh - 10 min) with countdown, shown in Ramadan only; qibla compass that points the real way in the room once Settings > Prayer times > Screen direction is set (the board has no compass sensor: read the heading on a phone while facing the screen); next 4 days | real |
 | Azan player | WAV files in `/sdcard/azan` (16-bit PCM), volume, softer Subuh, reminder chime before, which prayers | sample files |
 | Quran | 114 surahs, 6 reciters streamed from cdn.mp3quran.net (or `/sdcard/quran/001.mp3`..`114.mp3` offline), next surah, sleep timer, volume; the azan pauses it | list real, no sound |
 | Weather | Open-Meteo, no key: now, 24 h, 7 days | sample |

@@ -18,7 +18,7 @@ bool svc_time_valid(void) { return true; }
 static settings_t s_set = {
     .setup_done = true, .country = COUNTRY_MY, .state = 13, .city = "Kuala Lumpur", .lat = 3.139, .lon = 101.687,
     .tz_min = 480, .prayer_method = 0, .fajr_deg10 = 180, .isha_deg10 = 180, .asr_factor = 1, .ihtiyat_min = 2,
-    .hijri_adj = 0, .adhan = {true, false, true, true, true, true}, .brightness = 80, .h24 = true,
+    .hijri_adj = 0, .screen_dir = 300, .adhan = {true, false, true, true, true, true}, .brightness = 80, .h24 = true,
     .night_auto = true, .night_face = 0, .night_color = 0, .idle_photos = false, .azan_file = 0, .azan_vol = 70,
     .azan_subuh_vol = 35, .azan_pre_min = 10, .quran_reciter = 0, .quran_vol = 60, .quran_next = true,
     .voice_on = true, .aq_alert = 150, .phone_access = true, .wifi_ssid = "HomeNet-5G",

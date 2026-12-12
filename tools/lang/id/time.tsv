@@ -157,3 +157,15 @@ S	S
 Subuh	Subuh
 Asar	Ashar
 Mgrb	Mgrb
+Screen direction	Arah layar
+facing the screen, read a phone compass	saat menghadap layar, lihat kompas HP
+NE	TL
+SE	Tg
+SW	BD
+NW	BL
+North up. Set Screen direction in Settings.	Utara di atas. Atur Arah layar di Pengaturan.
+Facing the screen: straight ahead	Menghadap layar: lurus ke depan
+Facing the screen: right behind you	Menghadap layar: tepat di belakang
+Facing the screen: %.0f\xC2\xB0 to your left	Menghadap layar: %.0f\xC2\xB0 ke kiri
+Facing the screen: %.0f\xC2\xB0 to your right	Menghadap layar: %.0f\xC2\xB0 ke kanan
+Imsak	Imsak

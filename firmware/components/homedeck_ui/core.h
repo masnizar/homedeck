@@ -38,6 +38,7 @@ extern const char *HMONTH[12];     // Malay spelling (Indonesian in LANG_ID): "M
 
 // Prayer times in local minutes after midnight; -1 = does not happen
 enum { PR_FAJR, PR_SUNRISE, PR_DHUHR, PR_ASR, PR_MAGHRIB, PR_ISHA, PR_N };
+#define IMSAK_BEFORE_MIN 10   // imsak (stop eating before a fast) = Subuh minus 10 minutes (JAKIM, Kemenag)
 extern const char *PRAYER[PR_N];   // "Subuh", "Syuruk", "Zohor", "Asar", "Maghrib", "Isyak"
 void prayer_times(int y, int m, int d, int out[PR_N]);     // uses the settings
 typedef struct { int idx; int at_min; int64_t secs_left; bool tomorrow; } next_prayer_t;

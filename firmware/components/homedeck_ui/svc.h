@@ -41,6 +41,8 @@ typedef struct {
     int asr_factor;                 // 1 Shafi'i, 2 Hanafi
     int ihtiyat_min;                // safety minutes added to every time
     int hijri_adj;                  // days added to the tabular Hijri date (-2..+2)
+    int screen_dir;                 // compass heading (0..359) of someone facing the screen, -1 = not set:
+                                    // the qibla compass then points the real way in the room
     bool adhan[6];                  // sound per prayer (Fajr..Isha, sunrise ignored)
     int brightness;                 // 5..100 %
     bool h24;                       // 24-hour clock

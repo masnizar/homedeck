@@ -159,6 +159,14 @@ static int shots(const char *dir, int64_t start) {
             alarm_stop();
             svc_settings()->alarm[0].on = true;
         }
+        if (a == &APP_PRAY) {   // Ramadan, before sahur ends: the Imsak row and its countdown
+            int64_t keep = sim_utc;
+            sim_utc = parse_local("2027-02-20T04:40", svc_settings()->tz_min);
+            ui_open(a);
+            snap(d, dir, "prayer-ramadan", 600);
+            sim_utc = keep;
+            ui_open(a);
+        }
         if (a == &APP_NET) {   // the speed test page: the last result, then a test half way
             netwatch_view(1);
             snap(d, dir, "netwatch-speed", 300);

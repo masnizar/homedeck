@@ -34,7 +34,7 @@ void svc_set_time(int64_t utc) {
 }
 
 // ---------- settings ----------
-#define SET_VERSION 9   // bump when settings_t changes (old blobs are then ignored)
+#define SET_VERSION 10  // bump when settings_t changes (old blobs are then ignored)
 
 static void defaults(void) {
     memset(&s_set, 0, sizeof s_set);
@@ -60,6 +60,7 @@ static void defaults(void) {
     s_set.voice_on = true;
     s_set.voice_wake = 0;                 // "Hi ESP"
     s_set.lang = LANG_EN;
+    s_set.screen_dir = -1;
     s_set.voice_engine = SPEECH_OFFLINE;  // nothing leaves the house until a Google key is set
     s_set.aq_alert = 150;
     s_set.phone_access = true;
