@@ -35,6 +35,7 @@ FONTS = [
     ("font_num", "BarlowSemiCondensed-Medium.ttf", 84, DIGITS),
     ("font_clock", "BarlowSemiCondensed-SemiBold.ttf", 150, DIGITS),
     ("font_giant", "BarlowSemiCondensed-Light.ttf", 300, DIGITS),
+    ("font_bold", "Nunito-Black-digits.ttf", 500, "0x20,0x30-0x3A"),  # night clock "Bold" (Nunito Black, OFL)
     ("font_words", "BarlowSemiCondensed-SemiBold.ttf", 104, "0x20,0x27,0x2D,0x41-0x5A,0x61-0x7A"),  # word clock
 ]
 

@@ -42,10 +42,12 @@ Big digits	Angka besar
 Split	Terbagi
 Prayer ring	Cincin sholat
 Words	Kata
+Bold	Tebal
 Red	Merah
 Amber	Kuning
 White	Putih
 Teal	Toska
+Blue	Biru
 twelve	dua belas
 one	satu
 two	dua
@@ -73,7 +75,7 @@ It is\nfive to\n%s	Jam\n%s\nkurang lima
 %s %d %s   \xC2\xB7   %s %s  (in %s)	%s %d %s   \xC2\xB7   %s %s  (%s lagi)
 %d %s %d\n%d %s %d H\n\n%s %s, in %s%s	%d %s %d\n%d %s %d H\n\n%s %s, %s lagi%s
 Night clock	Jam malam
-Stand-by clock: 5 faces, 4 colours, swipe to change	Jam siaga: 5 tampilan, 4 warna, geser untuk ganti
+Stand-by clock: 6 faces, 5 colours, swipe to change	Jam siaga: 6 tampilan, 5 warna, geser untuk ganti
 PRESETS	PRESET
 %d min	%d mnt
 Start	Mulai

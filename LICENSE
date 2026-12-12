@@ -20,5 +20,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Fonts: Barlow (SIL Open Font License 1.1) and Lucide icons (ISC), converted into
-firmware/components/homedeck_ui/fonts.
+Fonts: Barlow and Nunito (SIL Open Font License 1.1, tools/fonts/OFL*.txt) and Lucide icons (ISC),
+converted into firmware/components/homedeck_ui/fonts.

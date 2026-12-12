@@ -87,17 +87,20 @@ const app_t APP_CLOCK = {"clock", N_("Clock"), IC_CLOCK, N_("Big clock and world
 // ---------- Night (stand-by clock) ----------
 // Several faces like a phone's stand-by mode: swipe up/down = next face, swipe left/right = colour,
 // tap = back to Today. The choice is kept in the settings. Everything drifts a few pixels per minute.
-enum { F_BIG, F_ANALOG, F_SPLIT, F_RING, F_WORDS, F_N };
-static const char *FACE_NAME[F_N] = {N_("Big digits"), N_("Analog"), N_("Split"), N_("Prayer ring"), N_("Words")};
-static const uint32_t TINT[4][2] = {{0x8A2222, 0x4A1414}, {0xB07A1E, 0x5C4012}, {0xA8AEB8, 0x50555E}, {0x1F9C7A, 0x0F4F3E}};
-static const char *TINT_NAME[4] = {N_("Red"), N_("Amber"), N_("White"), N_("Teal")};
+enum { F_BIG, F_ANALOG, F_SPLIT, F_RING, F_WORDS, F_BOLD, F_N };   // new faces go at the end (saved in the settings)
+static const char *FACE_NAME[F_N] = {N_("Big digits"), N_("Analog"), N_("Split"), N_("Prayer ring"), N_("Words"), N_("Bold")};
+#define TN 5
+static const uint32_t TINT[TN][2] = {{0x8A2222, 0x4A1414}, {0xB07A1E, 0x5C4012}, {0xA8AEB8, 0x50555E}, {0x1F9C7A, 0x0F4F3E},
+                                     {0x1F64D8, 0x0F3270}};
+static const char *TINT_NAME[TN] = {N_("Red"), N_("Amber"), N_("White"), N_("Teal"), N_("Blue")};
 static lv_obj_t *n_root, *n_face, *n_time, *n_info, *n_sub, *n_arc, *n_toast, *n_hand[3], *n_time2;
+static lv_obj_t *n_dig[4], *n_dot[2];   // Bold: four overlapping digits and the two dots of the colon
 static lv_point_precise_t n_pts[3][2];
 static lv_obj_t *n_al_ic, *n_al;   // next alarm, top right
 static uint32_t n_toast_at;
 
-static uint32_t fg(void) { return TINT[svc_settings()->night_color & 3][0]; }
-static uint32_t dim(void) { return TINT[svc_settings()->night_color & 3][1]; }
+static uint32_t fg(void) { return TINT[svc_settings()->night_color % TN][0]; }
+static uint32_t dim(void) { return TINT[svc_settings()->night_color % TN][1]; }
 
 static void night_wake(lv_event_t *e) { (void)e; ui_open(&APP_HOME); }
 
@@ -124,6 +127,7 @@ static void face_build(void) {
     lv_obj_remove_flag(n_face, LV_OBJ_FLAG_CLICKABLE);
     n_time = n_info = n_sub = n_arc = NULL;
     for (int i = 0; i < 3; i++) n_hand[i] = NULL;
+    for (int i = 0; i < 4; i++) n_dig[i] = NULL;
     switch (svc_settings()->night_face % F_N) {
         case F_BIG:
             n_time = ui_label(n_face, &font_giant, fg(), "");
@@ -184,6 +188,19 @@ static void face_build(void) {
             n_time = ui_label(n_face, &font_clock, fg(), "");
             n_info = ui_label(n_face, &font_l, dim(), "");
             break;
+        case F_BOLD:   // rounded heavy digits that overlap a little, the colon as two dots on top
+            for (int i = 0; i < 4; i++) {
+                n_dig[i] = ui_label(n_face, &font_bold, fg(), "");
+                lv_obj_set_style_opa(n_dig[i], LV_OPA_80, 0);   // where two digits overlap it is brighter
+            }
+            for (int i = 0; i < 2; i++) {
+                n_dot[i] = ui_box(n_face, 0, 0, 44, 44);
+                lv_obj_set_style_radius(n_dot[i], 22, 0);
+                lv_obj_set_style_bg_color(n_dot[i], ui_mix(fg(), 0xFFFFFF, 35), 0);
+                lv_obj_set_style_bg_opa(n_dot[i], LV_OPA_70, 0);
+                lv_obj_align(n_dot[i], LV_ALIGN_CENTER, 0, i ? 48 : -66);
+            }
+            break;
         default:
             n_time = ui_text_at(n_face, 70, 40, &font_words, fg(), "");
             lv_obj_set_style_text_line_space(n_time, -12, 0);
@@ -201,7 +218,7 @@ static void night_gesture(lv_event_t *e) {
         face_build();
         toast(T(FACE_NAME[s->night_face]));
     } else if (d == LV_DIR_LEFT || d == LV_DIR_RIGHT) {
-        s->night_color = (s->night_color + (d == LV_DIR_LEFT ? 1 : 3)) % 4;
+        s->night_color = (s->night_color + (d == LV_DIR_LEFT ? 1 : TN - 1)) % TN;
         face_build();
         toast(T(TINT_NAME[s->night_color]));
     } else {
@@ -315,6 +332,17 @@ static void night_tick(void) {
             lv_arc_set_value(n_arc, pm < 0 ? 0 : pm > 1000 ? 1000 : pm);
             break;
         }
+        case F_BOLD: {
+            char d[5];
+            snprintf(d, sizeof d, "%02d%02d", hh % 100, n.mi);
+            static const int X[4] = {-357, -150, 150, 357};   // digit centres: the pairs overlap, a gap for the colon
+            for (int i = 0; i < 4; i++) {
+                char c[2] = {d[i], 0};
+                ui_set_text(n_dig[i], c);
+                lv_obj_align(n_dig[i], LV_ALIGN_CENTER, X[i], -10);
+            }
+            break;
+        }
         default:
             words(b, sizeof b, n.h, n.mi);
             ui_set_text(n_time, b);
@@ -342,5 +370,5 @@ static void night_tick(void) {
     if (!lv_obj_has_flag(n_toast, LV_OBJ_FLAG_HIDDEN) && lv_tick_get() - n_toast_at > 1500) lv_obj_add_flag(n_toast, LV_OBJ_FLAG_HIDDEN);
 }
 
-const app_t APP_NIGHT = {"night", N_("Night clock"), IC_MOON, N_("Stand-by clock: 5 faces, 4 colours, swipe to change"),
+const app_t APP_NIGHT = {"night", N_("Night clock"), IC_MOON, N_("Stand-by clock: 6 faces, 5 colours, swipe to change"),
                          A_NIGHT, night_build, night_tick, true, false};

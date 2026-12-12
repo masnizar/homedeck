@@ -130,8 +130,12 @@ static int shots(const char *dir, int64_t start) {
             lv_obj_clean(lv_layer_top());
         }
         if (a == &APP_NIGHT) {   // the other stand-by faces
-            static const char *F[] = {"night-analog", "night-split", "night-ring", "night-words"};
-            for (int k = 0; k < 4; k++) { night_next_face(); snap(d, dir, F[k], 300); }
+            static const char *F[] = {"night-analog", "night-split", "night-ring", "night-words", "night-bold"};
+            for (int k = 0; k < 5; k++) { night_next_face(); snap(d, dir, F[k], 300); }
+            svc_settings()->night_color = 4;   // Bold in blue, then back to big digits in red
+            for (int k = 0; k < 6; k++) night_next_face();   /* a full round: rebuilt in the new colour */
+            snap(d, dir, "night-bold-blue", 300);
+            svc_settings()->night_color = 0;
             night_next_face();
         }
         if (a == &APP_SET) {   // every settings section

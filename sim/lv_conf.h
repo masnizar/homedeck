@@ -17,6 +17,7 @@
 #define LV_USE_ASSERT_MALLOC 1
 
 #define LV_FONT_MONTSERRAT_14 1
+#define LV_FONT_FMT_TXT_LARGE 1   /* font_bold (night clock) has glyphs over 255 px */
 #define LV_USE_QRCODE 1
 #define LV_FONT_DEFAULT &lv_font_montserrat_14
 

@@ -32,8 +32,10 @@ From the simulator (`python sim/build.py --shots`), the same code that runs on t
 | **Photo frame** | **Family board**: notes, chores, shopping |
 | ![Network watch](docs/screens/netwatch.png) | ![Internet speed test](docs/screens/netwatch-speed.png) |
 | **Network watch**: servers and the internet | **Internet speed test** |
-| ![Night clock](docs/screens/night-analog.png) | ![Settings](docs/screens/settings-display.png) |
-| **Night clock** (5 faces, 4 colours) | **Settings**: display and language |
+| ![Night clock, Bold face](docs/screens/night-bold-blue.png) | ![Night clock, Analog face](docs/screens/night-analog.png) |
+| **Night clock**: Bold face in blue | **Night clock**: Analog face (6 faces, 5 colours) |
+| ![Settings](docs/screens/settings-display.png) | |
+| **Settings**: display and language | |
 | ![Today in Bahasa Indonesia](docs/screens/home-id.png) | ![Speed test in Bahasa Indonesia](docs/screens/netwatch-speed-id.png) |
 | The screen in **Bahasa Indonesia** | |
 
@@ -80,7 +82,7 @@ HomeDeck is its own small operating system for the board: nothing needs a phone 
 | Timer | presets 1-45 min, chime | real |
 | Markets | **no source wired on the device yet** | sample |
 | Network watch | Every 30 s, up to 6 hosts: TCP connect (`Name=host:port`, `Name=https://host` such as ESXi) or a page that must answer (`Name=http://host:8000/sap/public/ping` for SAP); last 30 results, up/down since, HTTP error shown. **Speed test** page: ping + jitter, download, upload against Cloudflare's speed test servers (about 20 s, as fast as the display's own Wi-Fi allows), last 6 results kept | ESXi, SAP + sample hosts; a made-up speed test |
-| Night clock | stand-by clock after Isyak + 1 h: 5 faces (big digits, analog, stacked hours/minutes with date and weather, prayer ring, words); swipe up/down = face, left/right = colour (red, amber, white, teal); slow drift against burn-in | real |
+| Night clock | stand-by clock after Isyak + 1 h: 6 faces (big digits, analog, stacked hours/minutes with date and weather, prayer ring, words, bold: heavy rounded digits that overlap); swipe up/down = face, left/right = colour (red, amber, white, teal, blue); slow drift against burn-in | real |
 | Status | Wi-Fi, IP, uptime, RAM, PSRAM, chip temperature | sample |
 | Settings | Wi-Fi + phone, location + holidays, prayer method, display + time, smart home, family + alerts, about | real |
 
@@ -229,7 +231,7 @@ firmware/
                            Picker, esp_jpeg), family (NVS + phone page: board, photos, settings), quran (esp_audio_codec MP3),
                            speedtest (Cloudflare ping / download / upload)
 sim/                       lv_conf.h, svc_sim.c (sample data), sim_main.c (SDL), web_main.c (wasm), build.py
-tools/make_fonts.py        Barlow (OFL) + Lucide icons (ISC) -> LVGL fonts
+tools/make_fonts.py        Barlow + Nunito Black digits (OFL) + Lucide icons (ISC) -> LVGL fonts
 tools/make_holidays.py     ecentral + Google holiday calendars -> holidays_data.c
 docs/screens/              screenshots for this page
 tools/make_lang.py         tools/lang/id/*.tsv (Bahasa Indonesia) -> lang_id.c, missing-text report
