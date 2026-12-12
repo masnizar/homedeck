@@ -39,14 +39,14 @@ menu "HomeDeck"
 
     config HOMEDECK_WATCH
         string "Network watch: Name=host:port;..."
-        default "Router=192.168.0.1:80;ESXi=https://192.168.0.10;SAP S4H=http://192.168.0.89:50000/sap/public/ping;Internet=1.1.1.1:53"
+        default "Router=192.168.0.1:80;ESXi=https://192.168.0.20;SAP=http://192.168.0.50:8000/sap/public/ping;Internet=1.1.1.1:53"
         help
             Checked every 30 s. Up to 6 entries are shown. Each entry is one of:
               Name=host:port                 TCP connect (2 s timeout)
               Name=https://host[:port]       TCP connect to the HTTPS port (443); self-signed
                                              certificates (ESXi, SAP) are not checked
               Name=http://host[:port]/path   the page must answer 2xx/3xx within 3 s, for SAP
-                                             http://host:50000/sap/public/ping (ABAP is up and answering)
+                                             http://host:8000/sap/public/ping (ABAP is up and answering)
 
     config HOMEDECK_FAMILY
         string "Family board members: Name;Name;..."

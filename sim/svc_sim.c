@@ -23,7 +23,7 @@ static settings_t s_set = {
     .azan_subuh_vol = 35, .azan_pre_min = 10, .quran_reciter = 0, .quran_vol = 60, .quran_next = true,
     .voice_on = true, .aq_alert = 150, .phone_access = true, .wifi_ssid = "HomeNet-5G",
     .ha_url = "http://192.168.0.30:8123", .ha_token = "sample",
-    .watch = "Router=192.168.0.1:80;ESXi=https://192.168.0.10;SAP S4H=http://192.168.0.89:50000/sap/public/ping;"
+    .watch = "Router=192.168.0.1:80;ESXi=https://192.168.0.20;SAP=http://192.168.0.50:8000/sap/public/ping;"
              "NAS=192.168.0.20:5000;Internet=1.1.1.1:53;Printer=192.168.0.31:631",
     .family = {"Ayah", "Ibu", "Aisyah", "Adam"},
     .school = {"jakarta", "imas", "spectrum"},

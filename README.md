@@ -58,7 +58,7 @@ HomeDeck is its own small operating system for the board: nothing needs a phone 
 | Tennis today | ATP + WTA matches of the day from ESPN's public scoreboard JSON (live, upcoming, results), every minute while open and live | fictional matches |
 | Timer | presets 1-45 min, chime | real |
 | Markets | **no source wired on the device yet** | sample |
-| Network watch | Every 30 s, up to 6 hosts: TCP connect (`Name=host:port`, `Name=https://host` such as ESXi) or a page that must answer (`Name=http://host:50000/sap/public/ping` for SAP); last 30 results, up/down since, HTTP error shown | ESXi, SAP S4H + sample hosts |
+| Network watch | Every 30 s, up to 6 hosts: TCP connect (`Name=host:port`, `Name=https://host` such as ESXi) or a page that must answer (`Name=http://host:8000/sap/public/ping` for SAP); last 30 results, up/down since, HTTP error shown | ESXi, SAP + sample hosts |
 | Night clock | stand-by clock after Isyak + 1 h: 5 faces (big digits, analog, stacked hours/minutes with date and weather, prayer ring, words); swipe up/down = face, left/right = colour (red, amber, white, teal); slow drift against burn-in | real |
 | Status | Wi-Fi, IP, uptime, RAM, PSRAM, chip temperature | sample |
 | Settings | Wi-Fi + phone, location + holidays, prayer method, display + time, smart home, family + alerts, about | real |
