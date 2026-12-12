@@ -1,0 +1,161 @@
+{
+ "format": 1,
+ "updated": "2026-12-12",
+ "schools": [
+  {
+   "id": "jakarta",
+   "name": "Sekolah negeri DKI Jakarta",
+   "short": "Jakarta",
+   "place": "DKI Jakarta",
+   "note": "Kalender pendidikan Disdik DKI 2026/2027",
+   "country": "ID",
+   "year": "2026/2027",
+   "source": "https://news.detik.com/berita/d-8554902/kalender-pendidikan-2026-2027-jakarta-isi-dan-link-download-pdf",
+   "watch": {"news": "kalender pendidikan {y1}/{y2} jakarta", "must": ["kalender (pendidikan|akademik)", "jakarta|dki"]},
+   "breaks": [
+    {"from": "2026-12-19", "to": "2027-01-03", "kind": "long", "name": "Libur semester ganjil"},
+    {"from": "2027-06-26", "to": "2027-07-11", "kind": "long", "name": "Libur akhir tahun ajaran"}
+   ]
+  },
+  {
+   "id": "alice-smith",
+   "name": "The Alice Smith School",
+   "short": "Alice Smith",
+   "place": "Kuala Lumpur",
+   "note": "British  ·  term dates 2026-27",
+   "country": "MY",
+   "year": "2026-27",
+   "source": "https://alice-smith.edu.my/join/term-dates",
+   "watch": {"page": "https://alice-smith.edu.my/join/term-dates", "reader": "terms", "order": "date_label"},
+   "breaks": [
+    {"from": "2026-09-01", "to": "2026-09-01", "kind": "day", "name": "Staff training day"},
+    {"from": "2026-10-10", "to": "2026-10-18", "kind": "half", "name": "Half term"},
+    {"from": "2026-12-12", "to": "2027-01-04", "kind": "long", "name": "Christmas holidays"},
+    {"from": "2027-02-05", "to": "2027-02-05", "kind": "day", "name": "Chinese New Year Eve"},
+    {"from": "2027-02-09", "to": "2027-02-09", "kind": "day", "name": "Staff training day"},
+    {"from": "2027-03-10", "to": "2027-03-30", "kind": "break", "name": "Term break"},
+    {"from": "2027-07-03", "to": "2027-08-22", "kind": "long", "name": "Summer holidays"}
+   ]
+  },
+  {
+   "id": "bskl",
+   "name": "British International School KL",
+   "short": "BSKL",
+   "place": "Petaling Jaya",
+   "note": "British  ·  term dates 2026-27",
+   "country": "MY",
+   "year": "2026-27",
+   "source": "https://www.nordangliaeducation.com/our-schools/malaysia/kuala-lumpur/british-international/our-school/term-dates",
+   "watch": {"page": "https://www.nordangliaeducation.com/our-schools/malaysia/kuala-lumpur/british-international/our-school/term-dates", "reader": "terms", "order": "label_date"},
+   "breaks": [
+    {"from": "2026-10-03", "to": "2026-10-11", "kind": "half", "name": "Half term"},
+    {"from": "2026-12-11", "to": "2027-01-03", "kind": "long", "name": "Christmas holidays"},
+    {"from": "2027-02-06", "to": "2027-02-14", "kind": "half", "name": "Half term"},
+    {"from": "2027-04-03", "to": "2027-04-18", "kind": "break", "name": "Easter holidays"},
+    {"from": "2027-06-26", "to": "2027-08-12", "kind": "long", "name": "Summer holidays", "tentative": true}
+   ]
+  },
+  {
+   "id": "epsom",
+   "name": "Epsom College in Malaysia",
+   "short": "Epsom",
+   "place": "Negeri Sembilan",
+   "note": "British boarding  ·  term dates 2026-27",
+   "country": "MY",
+   "year": "2026-27",
+   "source": "http://epsomcollege.edu.my/pdf/term_dates_academic_years_26_27.pdf",
+   "watch": {"page": "https://epsomcollege.edu.my/term-dates/"},
+   "breaks": [
+    {"from": "2026-10-17", "to": "2026-10-25", "kind": "half", "name": "Half term"},
+    {"from": "2026-12-12", "to": "2027-01-04", "kind": "long", "name": "Christmas holidays"},
+    {"from": "2027-02-05", "to": "2027-02-09", "kind": "half", "name": "Half term"},
+    {"from": "2027-03-20", "to": "2027-04-04", "kind": "break", "name": "Easter holidays"},
+    {"from": "2027-05-22", "to": "2027-05-30", "kind": "half", "name": "Half term"},
+    {"from": "2027-06-24", "to": "2027-08-15", "kind": "long", "name": "Summer holidays", "tentative": true}
+   ]
+  },
+  {
+   "id": "imperial",
+   "name": "Imperial International School",
+   "short": "Imperial",
+   "place": "Perak",
+   "note": "British  ·  calendar 2026-27",
+   "country": "MY",
+   "year": "2026-27",
+   "source": "https://imperial.edu.my/wp-content/uploads/2026/07/2026-2027-IIS-School-Calendar.pdf",
+   "watch": {"page": "https://imperial.edu.my/admission/"},
+   "source_sha": "199fd008314b24c6",
+   "breaks": [
+    {"from": "2026-10-17", "to": "2026-10-25", "kind": "half", "name": "Mid-term holiday"},
+    {"from": "2026-12-17", "to": "2027-01-03", "kind": "long", "name": "End-of-term holiday"},
+    {"from": "2027-02-04", "to": "2027-02-09", "kind": "break", "name": "Chinese New Year closure"},
+    {"from": "2027-03-06", "to": "2027-03-14", "kind": "half", "name": "Mid-term holiday"},
+    {"from": "2027-04-03", "to": "2027-04-11", "kind": "break", "name": "End-of-term holiday"},
+    {"from": "2027-05-29", "to": "2027-06-08", "kind": "half", "name": "Mid-term holiday"},
+    {"from": "2027-07-23", "to": "2027-08-31", "kind": "long", "name": "Year-end holiday"}
+   ]
+  },
+  {
+   "id": "elc-sb",
+   "name": "elc International School",
+   "short": "elc",
+   "place": "Sungai Buloh",
+   "note": "Cambridge  ·  calendar 2026-27",
+   "country": "MY",
+   "year": "2026-27",
+   "source": "https://www.elc.edu.my/wp-content/uploads/2026/11/SB-elc-Calendar-2026-27-v-Nov26.pdf",
+   "watch": {"page": "https://www.elc.edu.my/sungai-buloh-calendar/"},
+   "source_sha": "279ba49485a5b0a6",
+   "breaks": [
+    {"from": "2026-09-01", "to": "2026-09-01", "kind": "day", "name": "Admin day"},
+    {"from": "2026-10-16", "to": "2026-10-20", "kind": "half", "name": "Term break"},
+    {"from": "2026-11-06", "to": "2026-11-10", "kind": "break", "name": "Deepavali break"},
+    {"from": "2026-12-04", "to": "2027-01-04", "kind": "long", "name": "Year-end holidays"},
+    {"from": "2027-02-05", "to": "2027-02-09", "kind": "break", "name": "Chinese New Year break"},
+    {"from": "2027-03-05", "to": "2027-03-14", "kind": "half", "name": "Term break"},
+    {"from": "2027-04-09", "to": "2027-04-25", "kind": "break", "name": "Term break"},
+    {"from": "2027-06-04", "to": "2027-06-08", "kind": "break", "name": "Term break"},
+    {"from": "2027-07-16", "to": "2027-09-07", "kind": "long", "name": "Summer holidays", "tentative": true}
+   ]
+  },
+  {
+   "id": "imas",
+   "name": "IMAS International School",
+   "short": "IMAS",
+   "place": "Putrajaya",
+   "note": "Arabic + international  ·  calendar 2026-27",
+   "country": "MY",
+   "year": "2026-27",
+   "source": "https://imas.edu.my/admission/academic-calendar/",
+   "watch": {"page": "https://imas.edu.my/admission/academic-calendar/"},
+   "breaks": [
+    {"from": "2026-11-10", "to": "2026-11-10", "kind": "day", "name": "Deepavali in lieu"},
+    {"from": "2026-12-25", "to": "2027-01-10", "kind": "long", "name": "School break"},
+    {"from": "2027-02-27", "to": "2027-03-16", "kind": "break", "name": "School break + Hari Raya"},
+    {"from": "2027-05-15", "to": "2027-05-19", "kind": "break", "name": "Hari Raya Haji break"},
+    {"from": "2027-07-08", "to": "2027-08-31", "kind": "long", "name": "School holiday"}
+   ]
+  },
+  {
+   "id": "spectrum",
+   "name": "Spectrum International School",
+   "short": "Spectrum",
+   "place": "Putrajaya / KL",
+   "note": "Cambridge + AIQ  ·  calendar 2026-27",
+   "country": "MY",
+   "year": "2026-27",
+   "source": "https://spectrumiis.edu.my/admission/spectrum-calendar",
+   "watch": {"page": "https://spectrumiis.edu.my/academic-calender/"},
+   "breaks": [
+    {"from": "2026-10-08", "to": "2026-10-18", "kind": "half", "name": "Q1 holiday + inset days"},
+    {"from": "2026-12-11", "to": "2026-12-11", "kind": "day", "name": "Sultan Selangor's Birthday"},
+    {"from": "2026-12-23", "to": "2027-01-03", "kind": "long", "name": "Semester 1 holiday"},
+    {"from": "2027-02-06", "to": "2027-02-09", "kind": "break", "name": "Chinese New Year + Ramadan"},
+    {"from": "2027-03-06", "to": "2027-03-14", "kind": "half", "name": "Eid break"},
+    {"from": "2027-05-15", "to": "2027-05-23", "kind": "break", "name": "Hari Raya Haji break"},
+    {"from": "2027-06-05", "to": "2027-06-08", "kind": "break", "name": "Awal Muharram + Agong Birthday"},
+    {"from": "2027-06-12", "to": "2027-08-01", "kind": "long", "name": "Student holiday"}
+   ]
+  }
+ ]
+}

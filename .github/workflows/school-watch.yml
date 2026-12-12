@@ -1,0 +1,71 @@
+# Once a month: look at every school's own calendar page (tools/school_watch.py, no AI).
+#  - New dates read from a school's page -> a pull request with data/schools.json (a person checks and merges it;
+#    after the merge every display picks the list up within a week).
+#  - Anything a person has to do (a calendar for the next school year is out, a calendar file changed)
+#    -> one issue, "School calendars to check", updated each month and closed when there is nothing left.
+# Needs: Settings > Actions > General > Workflow permissions: "Read and write" and
+#        "Allow GitHub Actions to create and approve pull requests".
+name: School calendars
+
+on:
+  schedule:
+    - cron: "0 1 1 * *"   # the 1st of each month, 09:00 in Malaysia / 08:00 in Jakarta
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency: school-watch
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the PDF reader
+        run: pip install "pymupdf>=1.24,<2"
+
+      - name: Test the page readers
+        run: python tools/test_school_watch.py
+
+      - name: Look at the schools' pages
+        id: watch
+        run: python tools/school_watch.py --report report.md
+
+      - name: Pull request with the new dates
+        if: steps.watch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/make_schools.py
+          branch="school-dates-$(date +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add data/schools.json firmware/components/homedeck_ui/school_data.c
+          git commit -m "School dates from the schools' pages, $(date +%Y-%m-%d)"
+          git push --force origin "$branch"
+          if ! gh pr view "$branch" > /dev/null 2>&1; then
+            gh pr create --head "$branch" --title "School dates $(date +%Y-%m)" --body-file report.md
+          fi
+
+      - name: Issue with what to check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="School calendars to check"
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -s report.md ]; then
+            if [ -n "$n" ]; then gh issue edit "$n" --body-file report.md
+            else gh issue create --title "$title" --body-file report.md; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" --comment "Nothing left to check this month."
+          fi

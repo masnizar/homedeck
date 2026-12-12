@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeDeck 7-inch display simulator</title>
+<meta name="claude:search" content="Interactive simulator of a 7-inch 1024x600 ESP32-S31 touch display running a home dashboard firmware: clock, calendar with Hijri dates, prayer times, Quran player, family photo frame, family board, weather, home control and more. Tap the screen to use it like the real device, jump between apps and speed up time. Looks like a dark wall-mounted smart display or kitchen dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#07090d);--panel:light-dark(#ffffff,#11151c);--ink:light-dark(#10141b,#eef1f5);--mute:light-dark(#5b6476,#8c96a8);--line:light-dark(#d8dde6,#232a36);--acc:#2fc48d;--acc2:#6ea8fe}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+h1{font:600 clamp(30px,4.4vw,46px)/1.05 "Barlow Semi Condensed",Barlow,sans-serif;margin:8px 0 6px}
+h2{font:600 30px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:44px 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+.lede{color:var(--mute);font-size:17px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;margin-top:18px;align-items:start}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.device{background:#05070a;border-radius:26px;padding:clamp(10px,2.2vw,26px);box-shadow:0 30px 60px -30px #000a,inset 0 0 0 2px #1b212b}
+.device canvas{display:block;width:100%;aspect-ratio:1024/600;border-radius:6px;background:#0b0e13;touch-action:none;cursor:pointer}
+.chin{display:flex;justify-content:space-between;color:#5b6476;font-size:13px;padding:10px 6px 0}
+.side{display:grid;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.box h3{font:600 15px/1.2 Barlow,sans-serif;margin:0 0 10px;color:var(--mute)}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(max-width:900px){.apps{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+button{font:500 15px Barlow,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 10px;cursor:pointer;text-align:start;display:flex;gap:8px;align-items:center}
+button:hover{border-color:var(--acc2)}button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+button.on{background:color-mix(in srgb,var(--acc) 18%,transparent);border-color:var(--acc)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.time{display:grid;gap:6px}
+.now{font:600 22px "Barlow Semi Condensed",sans-serif}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.idea{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.idea b{display:block;font:600 19px/1.2 Barlow,sans-serif;margin-bottom:4px}
+.idea span{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;border-radius:20px;padding:1px 10px;margin-top:8px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink)}
+.hw{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 20px;margin-top:12px;font-size:15px}
+.hw div{border-top:1px solid var(--line);padding-top:8px}.hw small{display:block;color:var(--mute);font-size:13px}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#8c96a8;font-size:15px}
+.scr{position:relative}
+</style>
+</head>
+<body>
+<main>
+<h1>HomeDeck on the 7-inch ESP32-S31 display</h1>
+<p class="lede">The firmware's own screens, compiled to run in this page. Tap the screen as you would the glass: every button works. The board is a Guition JC1060F570C, 1024 × 600. It runs on its own: public holidays for Malaysia and Indonesia, prayer times and the Hijri calendar are built in, set up on the screen itself. A phone is optional, for typing long things and sending photos.</p>
+
+<div class="stage">
+  <div>
+    <div class="device">
+      <div class="scr"><canvas id="cv" width="1024" height="600" aria-label="Simulated 1024 by 600 touch screen"></canvas><div id="load">Starting the firmware…</div></div>
+      <div class="chin"><span>GUITION · ESP32-S31 · 1024×600 RGB · GT911 touch</span><span id="fps"></span></div>
+    </div>
+    <p class="note">Sample data: weather, air quality, Wi-Fi networks, home and Zigbee devices, markets, network hosts, tennis matches (fictional players), family board items and the painted landscapes in the Photo frame are made up in the simulator; the Quran player shows the 114 real surahs but plays no sound here. In Voice, each tap on the microphone plays the next phrase of a short script (on the device: "Hi ESP" and 84 English commands offline, optionally Google Speech-to-Text); Voice › Options and What can I say show the choices. Clock › Alarms has alarms at a fixed time or before a prayer ("20 min before Subuh"). Prayer times, Hijri dates and qibla are calculated for real, and the public holidays are the real ones (Malaysia 2026–2031 with state holidays, Indonesia 2026–2027 with cuti bersama): change the country and city in Settings › Location + holidays. School holidays (Jakarta state schools, seven international schools in Malaysia, or your own dates; up to three schools at once) are in Settings › Family + alerts; the sample shows Jakarta state schools, IMAS and Spectrum together. On the device the school list is downloaded once a week from GitHub, where a monthly job checks the schools' own calendar pages for new dates. On the night clock, swipe up or down for another clock face and left or right for another colour. Settings › About › Run again shows the first-start wizard.</p>
+  </div>
+  <div class="side">
+    <div class="box">
+      <h3>Open an app</h3>
+      <div class="apps" id="apps"></div>
+    </div>
+    <div class="box time">
+      <h3>Time on the device (MYT)</h3>
+      <div class="now" id="clock">--:--</div>
+      <button id="t-live" class="on">Live clock</button>
+      <button id="t-fast">Time-lapse, 60× faster</button>
+      <button id="t-mgr">Jump to 5 min before Maghrib</button>
+      <button id="t-night">Jump to 23:30 (night clock)</button>
+    </div>
+  </div>
+</div>
+
+<h2>More apps worth adding</h2>
+<p class="lede">Built in the simulator: the 20 apps on the right of the screen. These ideas are not built yet.</p>
+<div class="ideas" id="ideas"></div>
+
+<h2>The board</h2>
+<div class="hw" id="hw"></div>
+</main>
+
+<script>
+{
+const APPS=[
+ ["Today","#6ea8fe"],["Clock","#f5b841"],["Calendar","#ff7a66"],["Prayer times","#2fc48d"],["Azan player","#2fc48d"],
+ ["Quran","#2dd4bf"],["Weather","#4fb3ff"],["Air quality","#94d82d"],["Photo frame","#f472b6"],["Family board","#fb923c"],["Home control","#a78bfa"],
+ ["Zigbee hub","#f59e0b"],["Voice","#38bdf8"],["Timer","#fb7185"],["Tennis today","#c8f031"],["Markets","#e7c35a"],
+ ["Network watch","#34d399"],["Night clock","#e05252"],["Status","#94a3b8"],["Settings","#9ca3af"]];
+const IDEAS=[
+ ["Prayer time reminders by voice","The speaker says the prayer name and minutes left, in Malay or Indonesian, before the azan.","#ff7a66","Speaker"],
+ ["Doorbell and intercom","Show the porch camera when someone rings (Home Assistant or RTSP snapshot) and talk back through the mic and speaker.","#6ea8fe","Ethernet / Wi-Fi 6"],
+ ["Energy meter","Today's kWh, live watts and the month's TNB bill estimate from a smart plug or clamp meter.","#f5b841","Home Assistant"],
+ ["Kids' routine","Morning and bedtime checklists with stars, on the Family board, read aloud by the speaker.","#fb923c","Touch + audio"],
+];
+const HW=[["Chip","ESP32-S31, 2 × RISC-V 320 MHz"],["Memory","16 MB flash, 16 MB PSRAM"],["Screen","7\" IPS 1024 × 600, RGB565, JD9165"],
+ ["Touch","GT911 capacitive"],["Audio","ES8389 codec, 2 × NS4150 amps, 2 mics"],["Radio","Wi-Fi 6, Bluetooth, Zigbee/Thread"],
+ ["Wired","100 Mbit Ethernet, USB 2.0 OTG, microSD"],["Firmware","ESP-IDF 6.1 + LVGL 9.6, board files guition_boards 0.3.0"]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("apps").innerHTML=APPS.map((a,i)=>`<button data-i="${i}"><span class="dot" style="background:${a[1]}"></span>${esc(a[0])}</button>`).join("");
+document.getElementById("ideas").innerHTML=IDEAS.map(x=>`<div class="idea" style="--c:${x[2]}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span><br><span class="tag">${esc(x[3])}</span></div>`).join("");
+document.getElementById("hw").innerHTML=HW.map(x=>`<div><small>${esc(x[0])}</small>${esc(x[1])}</div>`).join("");
+
+const B64="@@WASM_BASE64@@";
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),img=ctx.createImageData(1024,600);
+const TZ=8*3600;
+let ex=null,mem=null,speed=1,base=Date.now()/1000,t0=performance.now();
+const utcNow=()=>base+(performance.now()-t0)*speed/1000;
+function setTime(utc,sp){base=utc;t0=performance.now();speed=sp}
+function localMidnight(){const u=utcNow();return Math.floor((u+TZ)/86400)*86400-TZ}
+
+// minimal WASI for a reactor module that only prints and reads the clock
+const wasi=new Proxy({
+  fd_write(fd,iovs,n,out){const v=new DataView(mem.buffer);let s=0;for(let i=0;i<n;i++)s+=v.getUint32(iovs+i*8+4,true);v.setUint32(out,s,true);return 0},
+  clock_time_get(id,prec,out){new DataView(mem.buffer).setBigUint64(out,BigInt(Math.round(utcNow()*1e9)),true);return 0},
+  random_get(p,n){crypto.getRandomValues(new Uint8Array(mem.buffer,p,n));return 0},
+  proc_exit(c){throw new Error("exit "+c)},
+},{get:(t,k)=>t[k]||(()=>0)});
+
+function bytes(){const s=atob(B64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+
+let down=0;
+function pos(e){const r=cv.getBoundingClientRect();return[Math.max(0,Math.min(1023,Math.round((e.clientX-r.left)/r.width*1024))),Math.max(0,Math.min(599,Math.round((e.clientY-r.top)/r.height*600)))]}
+cv.addEventListener("pointerdown",e=>{if(!ex)return;down=1;cv.setPointerCapture(e.pointerId);const[x,y]=pos(e);ex.sim_touch(x,y,1)});
+cv.addEventListener("pointermove",e=>{if(!ex||!down)return;const[x,y]=pos(e);ex.sim_touch(x,y,1)});
+const up=e=>{if(!ex||!down)return;down=0;const[x,y]=pos(e);ex.sim_touch(x,y,0)};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+
+document.getElementById("apps").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&ex)ex.sim_open(+b.dataset.i)});
+const tb=["t-live","t-fast","t-mgr","t-night"].map(id=>document.getElementById(id));
+function mark(b){tb.forEach(x=>x.classList.toggle("on",x===b))}
+tb[0].onclick=()=>{setTime(Date.now()/1000,1);mark(tb[0])};
+tb[1].onclick=()=>{setTime(utcNow(),60);mark(tb[1])};
+tb[2].onclick=()=>{setTime(localMidnight()+19*3600+2*60,1);mark(tb[2]);ex&&ex.sim_open(3)};
+tb[3].onclick=()=>{setTime(localMidnight()+23*3600+30*60,1);mark(tb[3]);ex&&ex.sim_open(17)};
+
+const clock=document.getElementById("clock"),fps=document.getElementById("fps");
+let frames=0,last=performance.now();
+function loop(){
+  const u=utcNow();
+  if(ex.sim_frame(performance.now(),u)){
+    img.data.set(new Uint8Array(mem.buffer,ex.sim_fb(),1024*600*4));
+    ctx.putImageData(img,0,0);frames++;
+  }
+  const n=performance.now();
+  if(n-last>1000){fps.textContent=frames+" redraws/s";frames=0;last=n;
+    const d=new Date((u+TZ)*1000);clock.textContent=d.toISOString().slice(0,16).replace("T"," ")}
+  requestAnimationFrame(loop);
+}
+
+WebAssembly.instantiate(bytes(),{wasi_snapshot_preview1:wasi}).then(({instance})=>{
+  ex=instance.exports;mem=ex.memory;
+  if(ex._initialize)ex._initialize();
+  ex.sim_init(utcNow());
+  document.getElementById("load").remove();
+  requestAnimationFrame(loop);
+}).catch(err=>{document.getElementById("load").textContent="Could not start: "+err.message});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+menu "HomeDeck"
+    comment "First-start defaults only: the setup wizard and Settings change them on the device"
+
+    config HOMEDECK_WIFI_SSID
+        string "Wi-Fi network (first start; changed later in NVS)"
+        default ""
+
+    config HOMEDECK_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+
+    config HOMEDECK_CITY
+        string "City name shown on screen"
+        default "Kuala Lumpur"
+
+    config HOMEDECK_LAT
+        string "Latitude"
+        default "3.1390"
+
+    config HOMEDECK_LON
+        string "Longitude"
+        default "101.6869"
+
+    config HOMEDECK_TZ_MIN
+        int "Time zone, minutes east of UTC"
+        default 480
+
+    config HOMEDECK_HA_URL
+        string "Home Assistant address, e.g. http://192.168.0.30:8123"
+        default ""
+
+    config HOMEDECK_HA_TOKEN
+        string "Home Assistant long-lived access token"
+        default ""
+
+    config HOMEDECK_HA_ENTITIES
+        string "Home Assistant entities: id=Name=Room;... (empty = the first 16 lights, switches, fans, ...)"
+        default ""
+
+    config HOMEDECK_WATCH
+        string "Network watch: Name=host:port;..."
+        default "Router=192.168.0.1:80;ESXi=https://192.168.0.10;SAP S4H=http://192.168.0.89:50000/sap/public/ping;Internet=1.1.1.1:53"
+        help
+            Checked every 30 s. Up to 6 entries are shown. Each entry is one of:
+              Name=host:port                 TCP connect (2 s timeout)
+              Name=https://host[:port]       TCP connect to the HTTPS port (443); self-signed
+                                             certificates (ESXi, SAP) are not checked
+              Name=http://host[:port]/path   the page must answer 2xx/3xx within 3 s, for SAP
+                                             http://host:50000/sap/public/ping (ABAP is up and answering)
+
+    config HOMEDECK_FAMILY
+        string "Family board members: Name;Name;..."
+        default "Ayah;Ibu;Aisyah;Adam"
+        help
+            Up to 4 names. The board's phone page is at http://<display ip>/ on the home Wi-Fi.
+
+    config HOMEDECK_SCHOOLS_URL
+        string "School holiday list (schools.json), checked once a week"
+        default "https://raw.githubusercontent.com/masnizar/homedeck/main/data/schools.json"
+        help
+            The raw address of data/schools.json in the HomeDeck GitHub repo, e.g.
+            https://raw.githubusercontent.com/<owner>/<repo>/main/data/schools.json
+            Empty = only the list built into the firmware.
+
+    config HOMEDECK_GOOGLE_CLIENT_ID
+        string "Google OAuth client id (type: TVs and Limited Input devices)"
+        default ""
+        help
+            For the Photo frame's Google Photos link. Create it in Google Cloud Console: enable the
+            Photos Picker API, OAuth consent screen (External, Testing, add your Google account as a
+            test user), Credentials > OAuth client ID > "TVs and Limited Input devices".
+            Empty = Google Photos is not offered; SD card photos still work.
+
+    config HOMEDECK_GOOGLE_CLIENT_SECRET
+        string "Google OAuth client secret"
+        default ""
+
+endmenu

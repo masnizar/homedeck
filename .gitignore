@@ -1,0 +1,25 @@
+# Downloaded libraries (see README: LVGL 9.6.0 into third_party/, SDL2 2.30.9 mingw into sim/third_party/)
+third_party/
+sim/third_party/
+
+# Simulator output (python sim/build.py)
+sim/build/
+sim/out/
+sim/out-id/
+sim/web/
+
+# ESP-IDF build output and local configuration
+firmware/build/
+firmware/managed_components/
+firmware/dependencies.lock
+firmware/sdkconfig
+firmware/sdkconfig.old
+
+# Python
+__pycache__/
+*.pyc
+report.md
+
+# Node tools for tools/make_fonts.py (npm install lv_font_conv)
+tools/node_modules/
+tools/package-lock.json

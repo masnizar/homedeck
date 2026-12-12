@@ -1,0 +1,157 @@
+# group: time (alarm.c app_clock.c app_focus.c app_prayer.c app_azan.c app_calendar.c school.c region.c core.c)
+Once	Sekali
+Every day	Setiap hari
+Weekdays	Hari kerja
+Weekends	Akhir pekan
+At %s	Saat %s
+%s %c %d min	%s %c %d mnt
+Snooze 9 min	Tunda 9 mnt
+Stop	Matikan
+or say \"stop alarm\" / \"snooze\"	atau ucapkan \"stop alarm\" / \"snooze\"
+Voice	Suara
+Back	Kembali
+Edit alarm	Ubah alarm
+Test	Tes
+Delete	Hapus
+WHEN	KAPAN
+Fixed time	Jam tetap
+next: %s %s	berikutnya: %s %s
+today	hari ini
+tomorrow	besok
+%d min before %s	%d mnt sebelum %s
+%d min after %s	%d mnt sesudah %s
+1 h	1 j
+REPEAT	ULANGI
+SOUND	BUNYI
+Chime	Nada
+the recording chosen in Azan, its volume	rekaman pilihan di Azan, volumenya
+a chime every few seconds	nada tiap beberapa detik
+Add	Tambah
+Done	Selesai
+%s  \xC2\xB7  %s  \xC2\xB7  in %dh %02dm	%s  \xC2\xB7  %s  \xC2\xB7  %dj %02dm lagi
+No alarms yet. Tap Add, or say \"set alarm for six thirty\".	Belum ada alarm. Ketuk Tambah, atau ucapkan \"set alarm for six thirty\".
+%s%d%s h%s	%s%d%s j%s
+, tomorrow	, besok
+, yesterday	, kemarin
+Off	Mati
+tap to set one	ketuk untuk atur
+%s, in %dh %02dm	%s, %dj %02dm lagi
+Clock	Jam
+Big clock and world clocks	Jam besar dan jam dunia
+Big digits	Angka besar
+Split	Terbagi
+Prayer ring	Cincin sholat
+Words	Kata
+Red	Merah
+Amber	Kuning
+White	Putih
+Teal	Toska
+twelve	dua belas
+one	satu
+two	dua
+three	tiga
+four	empat
+five	lima
+six	enam
+seven	tujuh
+eight	delapan
+nine	sembilan
+ten	sepuluh
+eleven	sebelas
+It is\n%s\no'clock	Jam\n%s\ntepat
+It is\nfive past\n%s	Jam\n%s\nlewat lima
+It is\nten past\n%s	Jam\n%s\nlewat sepuluh
+It is\nquarter past\n%s	Jam\n%s\nlewat seperempat
+It is\ntwenty past\n%s	Jam\n%s\nlewat dua puluh
+It is\ntwenty-five past\n%s	Jam\n%s\nlewat dua lima
+It is\nhalf past\n%s	Jam\n%s\nlewat tiga puluh
+It is\ntwenty-five to\n%s	Jam\n%s\nkurang dua lima
+It is\ntwenty to\n%s	Jam\n%s\nkurang dua puluh
+It is\nquarter to\n%s	Jam\n%s\nkurang seperempat
+It is\nten to\n%s	Jam\n%s\nkurang sepuluh
+It is\nfive to\n%s	Jam\n%s\nkurang lima
+%s %d %s   \xC2\xB7   %s %s  (in %s)	%s %d %s   \xC2\xB7   %s %s  (%s lagi)
+%d %s %d\n%d %s %d H\n\n%s %s, in %s%s	%d %s %d\n%d %s %d H\n\n%s %s, %s lagi%s
+Night clock	Jam malam
+Stand-by clock: 5 faces, 4 colours, swipe to change	Jam siaga: 5 tampilan, 4 warna, geser untuk ganti
+PRESETS	PRESET
+%d min	%d mnt
+Start	Mulai
+done	selesai
+paused	dijeda
+ready	siap
+Pause	Jeda
+Kitchen and focus timer with presets and a chime	Timer dapur dan fokus dengan preset dan nada
+Qibla	Kiblat
+%.1f\xC2\xB0 from north	%.1f\xC2\xB0 dari utara
+N	U
+E	T
+W	B
+%s  \xC2\xB7  Fajr %d\xC2\xB0  Isha %d\xC2\xB0  \xC2\xB7  %s	%s  \xC2\xB7  Subuh %d\xC2\xB0  Isya %d\xC2\xB0  \xC2\xB7  %s
+Zohor	Dzuhur
+Isyak	Isya
+in %s	%s lagi
+now	sekarang
+Prayer times	Waktu sholat
+JAKIM-style times, adhan per prayer, qibla, the coming days	Waktu ala JAKIM, azan per waktu, kiblat, hari-hari ke depan
+AZAN RECORDING  \xC2\xB7  SD card /azan	REKAMAN AZAN  \xC2\xB7  kartu SD /azan
+No WAV files in /azan on the SD card.\nA soft chime plays instead.	Tidak ada file WAV di /azan pada kartu SD.\nDiganti nada lembut.
+Subuh volume (softer at night)	Volume Subuh (lebih pelan malam)
+Reminder before	Pengingat sebelum
+a short chime	nada singkat
+off	mati
+PLAY AZAN FOR	PUTAR AZAN UNTUK
+Playing %s  \xC2\xB7  tap play again to stop	Memutar %s  \xC2\xB7  ketuk putar lagi untuk berhenti
+Next azan: %s tomorrow %s\n%s at %d%%	Azan berikutnya: %s besok %s\n%s di %d%%
+Next azan: %s %s\n%s at %d%%	Azan berikutnya: %s %s\n%s di %d%%
+chime	nada
+Next prayer %s %s: azan switched off	Sholat berikutnya %s %s: azan mati
+Azan player	Pemutar azan
+Azan from the SD card at prayer times, softer Subuh, reminder	Azan dari kartu SD saat waktu sholat, Subuh lebih pelan, pengingat
+Today	Hari ini
+Public holiday	Hari libur
+School holiday	Libur sekolah
+Small: Hijri day	Kecil: tanggal Hijriah
+Replacement day  	Hari pengganti  
+Date may change (moon sighting)	Tanggal bisa berubah (rukyat)
+Estimated: not in the table yet	Perkiraan: belum ada di tabel
+Weekend	Akhir pekan
+No school	Sekolah libur
+Working day	Hari kerja
+School	Sekolah
+COMING UP	MENDATANG
+%s  next dates not out yet	%s  jadwal baru belum ada
+Now	Kini
+last	akhir
+%d d	%d h
+1 day	1 hari
+Calendar	Kalender
+Month view with Hijri dates and the public holidays of your country and state	Kalender bulanan dengan tanggal Hijriah dan hari libur negara serta negara bagian
+Own dates	Tanggal sendiri
+Malaysia: Fajr 18\xC2\xB0, Isha 18\xC2\xB0	Malaysia: Subuh 18\xC2\xB0, Isya 18\xC2\xB0
+Indonesia: Fajr 20\xC2\xB0, Isha 18\xC2\xB0	Indonesia: Subuh 20\xC2\xB0, Isya 18\xC2\xB0
+Singapore: Fajr 20\xC2\xB0, Isha 18\xC2\xB0	Singapura: Subuh 20\xC2\xB0, Isya 18\xC2\xB0
+Muslim World League: Fajr 18\xC2\xB0, Isha 17\xC2\xB0	Liga Muslim Dunia: Subuh 18\xC2\xB0, Isya 17\xC2\xB0
+Clear sky	Cerah
+Partly cloudy	Cerah berawan
+Overcast	Mendung
+Fog	Kabut
+Drizzle	Gerimis
+Heavy rain	Hujan lebat
+Rain	Hujan
+Snow	Salju
+Showers	Hujan sesaat
+Thunderstorm	Badai petir
+%dh %02dm	%dj %02dm
+%dm %02ds	%dm %02dd
+# same in both languages (listed so the check shows nothing missing)
+Alarm	Alarm
+Alarms	Alarm
+Volume	Volume
+Analog	Analog
+Reset	Reset
+Timer	Timer
+S	S
+Subuh	Subuh
+Asar	Ashar
+Mgrb	Mgrb

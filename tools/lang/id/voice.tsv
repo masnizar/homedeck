@@ -1,0 +1,90 @@
+# Voice app (app_voice.c, voice_cmds.c): screen texts and spoken replies
+Voice	Suara
+Hi ESP: alarms, lights, prayer times, weather, timer, Quran by voice	Hi ESP: alarm, lampu, waktu sholat, cuaca, timer, Quran lewat suara
+Devices	Perangkat
+Prayer	Sholat
+Today	Hari ini
+Shopping	Belanja
+Google Speech-to-Text API key	Kunci API Google Speech-to-Text
+Options	Opsi
+What can I say	Daftar perintah
+Done	Selesai
+%d English phrases, understood without internet:	%d frasa bahasa Inggris, dipahami tanpa internet:
+WAKE WORD  (heard on the display itself, no internet)	KATA PEMICU  (didengar layar sendiri, tanpa internet)
+Tap only	Ketuk saja
+SPEECH TO TEXT	UCAPAN KE TEKS
+Offline commands	Perintah offline
+Google only	Hanya Google
+English commands from the list (What can I say), on the display. Nothing leaves the house.	Perintah bahasa Inggris dari daftar (Daftar perintah), di layar ini. Tidak ada yang keluar rumah.
+The list first; anything else (also Malay and Indonesian) is sent to Google Speech-to-Text.	Daftar dulu; selain itu (juga bahasa Melayu dan Indonesia) dikirim ke Google Speech-to-Text.
+Every phrase goes to Google: free speech in English, Malay or Indonesian. Needs internet.	Semua ucapan dikirim ke Google: bicara bebas dalam bahasa Inggris, Melayu atau Indonesia. Perlu internet.
+GOOGLE SPEECH-TO-TEXT KEY	KUNCI GOOGLE SPEECH-TO-TEXT
+Key set (...%s)	Kunci terpasang (...%s)
+No key: Google is not used	Tanpa kunci: Google tidak dipakai
+Change key	Ganti kunci
+Enter key	Isi kunci
+Google Cloud console: enable Cloud Speech-to-Text API, then APIs & Services > Credentials > Create API key (restrict it to that API). Also on the phone page (Settings). About 60 free minutes a month, then paid per use; the sound of a phrase is sent to Google only after the wake word or a tap.	Google Cloud console: aktifkan Cloud Speech-to-Text API, lalu APIs & Services > Credentials > Create API key (batasi ke API itu). Juga di halaman ponsel (Pengaturan). Sekitar 60 menit gratis per bulan, lalu bayar sesuai pemakaian; suara ucapan dikirim ke Google hanya setelah kata pemicu atau ketukan.
+\"set alarm for six thirty\"  \xC2\xB7  \"next prayer\"\n\"turn off the living room light\"  \xC2\xB7  \"weather today\"\n\"set timer for ten minutes\"  \xC2\xB7  \"play surah yasin\"	\"bangunkan saya jam setengah tujuh\"  \xC2\xB7  \"sholat berikutnya\"\n\"matikan lampu ruang tamu\"  \xC2\xB7  \"cuaca hari ini\"\n\"setel timer sepuluh menit\"  \xC2\xB7  \"putar surat yasin\"
+Say \"%s\" or tap the microphone, then:\n%s	Ucapkan \"%s\" atau ketuk mikrofon, lalu:\n%s
+Tap the microphone, then say:\n%s	Ketuk mikrofon, lalu ucapkan:\n%s
+CONVERSATION	PERCAKAPAN
+Microphone off	Mikrofon mati
+Ready	Siap
+Listening...	Mendengarkan...
+Thinking...	Memproses...
+Answering	Menjawab
+# spoken replies
+today	hari ini
+tomorrow	besok
+Alarm %d min before %s, %s %s, in %d h %d min.	Alarm %d mnt sebelum %s, %s %s, %d j %d mnt lagi.
+Alarm %d min after %s, %s %s, in %d h %d min.	Alarm %d mnt setelah %s, %s %s, %d j %d mnt lagi.
+Alarm at %s, %s %s, in %d h %d min.	Alarm saat %s, %s %s, %d j %d mnt lagi.
+Alarm %s %s, in %d h %d min.	Alarm %s %s, %d j %d mnt lagi.
+Snoozed for 9 minutes.	Ditunda 9 menit.
+Alarm stopped. Good morning!	Alarm dimatikan. Selamat pagi!
+No alarm is ringing.	Tidak ada alarm yang berbunyi.
+There were no alarms on.	Tidak ada alarm yang nyala.
+%d alarm switched off.	%d alarm dimatikan.
+%d alarms switched off.	%d alarm dimatikan.
+No alarm is set.	Belum ada alarm.
+Say a time, for example: set alarm for six thirty.	Sebutkan jamnya, misalnya: pasang alarm jam setengah tujuh.
+All %d alarms are in use: switch one off in Clock first.	%d alarm terpakai semua: matikan satu di Jam dulu.
+%s is now on.	%s sekarang nyala.
+%s is now off.	%s sekarang mati.
+I could not find that device.	Perangkat itu tidak ditemukan.
+Next is %s at %s, in %s.	Berikutnya %s jam %s, %s lagi.
+%s is at %s, in %d h %d min.	%s jam %s, %d j %d mnt lagi.
+%s is tomorrow at %s, in %d h %d min.	%s besok jam %s, %d j %d mnt lagi.
+I have no weather yet.	Belum ada data cuaca.
+%.0f degrees, %s. Rain likely around %02d:00 (%d%%).	%.0f derajat, %s. Mungkin hujan sekitar jam %02d:00 (%d%%).
+%.0f degrees, %s. Little chance of rain.	%.0f derajat, %s. Kecil kemungkinan hujan.
+Quran stopped.	Quran dihentikan.
+Playing Surah %s.	Memutar Surah %s.
+What should I add? Say: tambah susu ke senarai.	Tambah apa? Bilang: tambah susu ke daftar belanja.
+%s is on the shopping list.	%s masuk daftar belanja.
+Timer cancelled.	Timer dibatalkan.
+No timer was running.	Tidak ada timer yang jalan.
+No timer is running.	Tidak ada timer yang jalan.
+%d min %02d s left.	Sisa %d mnt %02d dtk.
+Timer set for %d minute.	Timer %d menit dimulai.
+Timer set for %d minutes.	Timer %d menit dimulai.
+No school chosen: Settings > Family + alerts > School holidays.	Belum pilih sekolah: Pengaturan > Keluarga > Libur sekolah.
+%sthe next school calendar is not out yet.	%skalender sekolah berikutnya belum keluar.
+%s%s now, school again in %d day.	%s%s sekarang, masuk sekolah %d hari lagi.
+%s%s now, school again in %d days.	%s%s sekarang, masuk sekolah %d hari lagi.
+%s%s from %d %s, in %d day.	%s%s mulai %d %s, %d hari lagi.
+%s%s from %d %s, in %d days.	%s%s mulai %d %s, %d hari lagi.
+No public holiday in the next 12 months.	Tidak ada hari libur dalam 12 bulan ke depan.
+%s, %s %d %s: today.	%s, %s %d %s: hari ini.
+%s, %s %d %s: tomorrow.	%s, %s %d %s: besok.
+%s, %s %d %s: soon. In %d days.	%s, %s %d %s: %d hari lagi.
+I have no air quality data yet.	Belum ada data kualitas udara.
+Air quality %d, %s. PM2.5 %.0f.	Kualitas udara %d, %s. PM2.5 %.0f.
+Good night.	Selamat malam.
+Good night. No alarm is set.	Selamat malam. Belum ada alarm.
+Good morning! %s %d %s.	Selamat pagi! %s, %d %s.
+%.0f degrees, %s.	%.0f derajat, %s.
+%s at %s, in %s.	%s jam %s, %s lagi.
+%s %d %s %d, %d %s %d H.	%s, %d %s %d, %d %s %d H.
+It is %s.	Sekarang jam %s.
+Sorry, I did not get that. Try: lights, prayer times, weather, timer, holidays, air, surah, shopping list.	Maaf, saya tidak paham. Coba: lampu, waktu sholat, cuaca, timer, libur, udara, surat, daftar belanja.

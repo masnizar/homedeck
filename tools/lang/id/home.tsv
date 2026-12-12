@@ -1,0 +1,164 @@
+# group: home (app_home, app_weather, app_air, app_family, app_photo, app_quran, app_tennis, app_info, app_hub)
+# --- app_home.c (Today dashboard)
+Today	Hari ini
+Clock, dates, next prayer, weather, air and the next holidays at a glance	Jam, tanggal, sholat berikutnya, cuaca, udara dan libur terdekat
+Holidays	Libur
+Public holidays	Hari libur
+Next calendar not out yet	Kalender baru belum terbit
+until %d %s	sampai %d %s
+last day	hari terakhir
+%d days left	sisa %d hari
+tomorrow	besok
+in %d days	%d hari lagi
+today	hari ini
+%d days	%d hari
+No holidays in the next 12 months.	Tidak ada libur dalam 12 bulan ke depan.
+Waiting for weather...	Menunggu data cuaca...
+Feels %.0f\xC2\xB0	Terasa %.0f\xC2\xB0
+NEXT PRAYER	SHOLAT BERIKUTNYA
+Tomorrow %s	Besok %s
+at %s	jam %s
+# --- app_weather.c
+Weather	Cuaca
+Now, 24 hours and 7 days from Open-Meteo (no key needed)	Sekarang, 24 jam dan 7 hari dari Open-Meteo (tanpa kunci)
+Feels like %.0f\xC2\xB0	Terasa %.0f\xC2\xB0
+Humidity	Kelembapan
+Wind	Angin
+UV index	Indeks UV
+Sun	Matahari
+very high	sangat tinggi
+high	tinggi
+moderate	sedang
+Next 24 hours	24 jam ke depan
+\xE2\x80\xA2 rain %	\xE2\x80\xA2 hujan %
+7 days	7 hari
+No weather yet: check Wi-Fi in Settings.	Belum ada data cuaca: cek Wi-Fi di Pengaturan.
+# --- app_air.c
+Air quality	Kualitas udara
+Haze and air quality: US AQI, PM2.5, next 24 hours, alert	Kabut asap dan kualitas udara: US AQI, PM2.5, 24 jam ke depan, peringatan
+Good	Baik
+Moderate	Sedang
+Unhealthy for sensitive groups	Tidak sehat bagi kelompok sensitif
+Unhealthy	Tidak sehat
+Very unhealthy	Sangat tidak sehat
+Hazardous	Berbahaya
+Clean air. A good time to open the windows.	Udara bersih. Saat yang baik untuk membuka jendela.
+Fine for most people. Sensitive people: go easy on long outdoor exercise.	Aman bagi kebanyakan orang. Yang sensitif: kurangi olahraga lama di luar.
+Children, the elderly and people with asthma: keep outdoor time short.	Anak-anak, lansia dan penderita asma: batasi waktu di luar.
+Close the windows, run the air purifier, wear a mask outside.	Tutup jendela, nyalakan pembersih udara, pakai masker di luar.
+Stay indoors with windows shut. Avoid all outdoor exercise.	Tetap di dalam, jendela ditutup. Hindari semua olahraga di luar.
+Stay indoors. Follow the official advice.	Tetap di dalam rumah. Ikuti imbauan resmi.
+PARTICLES AND GASES (\xC2\xB5g/m\xC2\xB3)	PARTIKEL DAN GAS (\xC2\xB5g/m\xC2\xB3)
+Ozone	Ozon
+NEXT 24 HOURS	24 JAM KE DEPAN
+DAYS (HIGHEST)	HARIAN (TERTINGGI)
+Waiting for data	Menunggu data
+Needs the internet: Open-Meteo air-quality forecast for your city.	Perlu internet: prakiraan kualitas udara Open-Meteo untuk kota ini.
+%s  \xC2\xB7  Open-Meteo, updated %s	%s  \xC2\xB7  Open-Meteo, diperbarui %s
+# --- app_family.c
+Family board	Papan keluarga
+Notes, chores and the shopping list, also from the phone	Catatan, tugas dan daftar belanja, juga dari HP
+Notes	Catatan
+Chores today	Tugas hari ini
+Shopping list	Daftar belanja
+Everyone	Semua
+just now	baru saja
+%d min ago	%d mnt lalu
+%d h ago	%d j lalu
+%d d ago	%d hr lalu
+New note	Catatan baru
+New chore	Tugas baru
+Add to the shopping list	Tambah ke daftar belanja
+%s  \xC2\xB7  from %s	%s  \xC2\xB7  dari %s
+%d left	sisa %d
+Nothing yet. Tap +	Belum ada. Ketuk +
+WRITING AS	PENULIS
+# --- app_photo.c
+Photo frame	Bingkai foto
+Family photos from the SD card or Google Photos, full screen	Foto keluarga dari kartu SD atau Google Photos, layar penuh
+Photo sources	Sumber foto
+SD card	Kartu SD
+Link / pick again	Tautkan / pilih ulang
+Show photos when nobody touches the screen	Tampilkan foto saat layar tidak disentuh
+%d photos in /sdcard/photos (JPEG, any size)	%d foto di /sdcard/photos (JPEG, ukuran bebas)
+Not linked	Belum ditautkan
+Step 1 of 2: sign in	Langkah 1 dari 2: masuk
+Step 2 of 2: pick photos	Langkah 2 dari 2: pilih foto
+Linked	Tertaut
+Downloading...	Mengunduh...
+%s  \xC2\xB7  %d photos	%s  \xC2\xB7  %d foto
+Tap \"Link\". The phone signs in to Google; the display never sees the password.	Ketuk \"Tautkan\". HP yang masuk ke Google; layar tidak pernah melihat kata sandi.
+Scan the code with the phone, or open the address, and enter the code shown under it.	Pindai kode dengan HP, atau buka alamatnya, lalu masukkan kode di bawahnya.
+Scan the code: Google Photos opens on the phone. Choose the family photos (up to 2000), tap Done.	Pindai kode: Google Photos terbuka di HP. Pilih foto keluarga (maks. 2000), ketuk Selesai.
+Copies of the picked photos are kept on the SD card. Pick again to change them.	Salinan foto terpilih disimpan di kartu SD. Pilih ulang untuk menggantinya.
+scan to pick	pindai untuk memilih
+No photos yet	Belum ada foto
+Put JPEGs in /sdcard/photos, or tap and link Google Photos.	Taruh JPEG di /sdcard/photos, atau ketuk dan tautkan Google Photos.
+Sources	Sumber
+# --- app_quran.c
+Quran	Al-Qur'an
+114 surahs, 6 reciters, streamed or from the SD card; sleep timer	114 surah, 6 qari, streaming atau dari kartu SD; timer tidur
+QUICK	PILIHAN
+Friday: Al-Kahf	Jumat: Al-Kahf
+Reciter	Qari
+Play the next surah	Putar surah berikutnya
+Sleep	Tidur
+Off	Mati
+Loading...	Memuat...
+Playing from SD card	Memutar dari kartu SD
+Playing	Memutar
+Paused	Dijeda
+Tap a surah	Ketuk surah
+# --- app_tennis.c
+Tennis today	Tenis hari ini
+ATP and WTA matches of the day: live scores, schedule, results	Laga ATP dan WTA hari ini: skor live, jadwal, hasil
+Final	Selesai
+No tour matches today	Tidak ada laga tur hari ini
+Loading the scoreboard...	Memuat papan skor...
+Off-season or a rest day: nothing on the ATP and WTA scoreboards.	Jeda musim atau hari istirahat: papan skor ATP dan WTA kosong.
+Needs Wi-Fi: results come from ESPN's public scoreboard.	Perlu Wi-Fi: hasil dari papan skor publik ESPN.
+All	Semua
+ESPN scoreboard  \xC2\xB7  updated %s	Papan skor ESPN  \xC2\xB7  diperbarui %s
+# --- app_info.c (Markets, Status)
+Markets	Pasar
+Gold, ringgit rates, KLCI and crypto with 30-day lines	Emas, kurs ringgit, KLCI dan kripto dengan grafik 30 hari
+No market data source set yet.	Belum ada sumber data pasar.
+30 days	30 hari
+Wi-Fi, Ethernet, memory, temperature and uptime	Wi-Fi, Ethernet, memori, suhu dan waktu aktif
+Signal	Sinyal
+IP address	Alamat IP
+Uptime	Waktu aktif
+Time sync	Sinkron waktu
+Internal RAM free	RAM internal bebas
+PSRAM free	PSRAM bebas
+Chip temperature	Suhu chip
+Board	Papan
+Display	Layar
+not connected	tidak terhubung
+good	bagus
+fair	cukup
+weak	lemah
+link up, 100 Mbit/s	terhubung, 100 Mbit/s
+no cable	tanpa kabel
+%ud %uh %02um	%uhr %uj %02um
+waiting for NTP	menunggu NTP
+# --- app_hub.c
+Zigbee hub	Hub Zigbee
+Zigbee and Thread sensors, bulbs and plugs, no extra hub	Sensor, lampu dan colokan Zigbee/Thread, tanpa hub tambahan
+offline	terputus
+Open	Terbuka
+Closed	Tertutup
+Motion	Ada gerakan
+Clear	Tidak ada
+On %d%%	Nyala %d%%
+WATER!	ADA AIR!
+Dry	Kering
+Ready	Siap
+NETWORKS	JARINGAN
+running	aktif
+off	mati
+Channel %d  \xC2\xB7  PAN 0x%04X	Kanal %d  \xC2\xB7  PAN 0x%04X
+of %d devices online	dari %d perangkat aktif
+Pair a device	Pasangkan
+Opens pairing for 2 minutes	Buka pemasangan selama 2 menit
+Pairing open: %d s. Reset the device now.	Pemasangan terbuka: %d dtk. Reset perangkat sekarang.

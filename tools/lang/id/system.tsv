@@ -1,0 +1,159 @@
+# system group: app_settings.c, app_setup.c, app_netwatch.c, app_homectl.c, shell.c
+# --- shell: rail, top bar, keyboard
+Home	Rumah
+Prayer	Sholat
+Haze  AQI %d	Asap  AQI %d
+Del	Hapus
+Done	Selesai
+Cancel	Batal
+# --- Settings: sections and app
+Wi-Fi + phone	Wi-Fi + HP
+Location + holidays	Lokasi + libur
+Prayer times	Waktu sholat
+Display + language	Layar + bahasa
+Smart home	Rumah pintar
+Family + alerts	Keluarga + peringatan
+About	Tentang
+Settings	Pengaturan
+Wi-Fi, location + holidays, prayer method, screen, smart home	Wi-Fi, lokasi + libur, metode sholat, layar, rumah pintar
+All apps	Semua aplikasi
+# --- Settings: Wi-Fi + phone
+Password for %s	Kata sandi %s
+Looking for networks...	Mencari jaringan...
+connected	terhubung
+connecting	menghubungkan
+saved	tersimpan
+Connecting...	Menghubungkan...
+Could not connect: check the password	Gagal terhubung: cek kata sandi
+Not connected	Tidak terhubung
+Scan	Pindai
+Phone page (optional)	Halaman HP (opsional)
+Type long things (Home Assistant token), add family notes, upload photos. Scan the code with a phone on the same Wi-Fi.	Ketik teks panjang (token Home Assistant), tambah catatan keluarga, unggah foto. Pindai kodenya dengan HP di Wi-Fi yang sama.
+Phone page on	Halaman HP aktif
+Own hotspot on	Hotspot sendiri aktif
+Own hotspot (no Wi-Fi needed)	Hotspot sendiri (tanpa Wi-Fi)
+%s  \xC2\xB7  password %s  \xC2\xB7  then http://%s/	%s  \xC2\xB7  sandi %s  \xC2\xB7  lalu http://%s/
+# --- Settings: location
+COUNTRY	NEGARA
+Holidays: %s   \xC2\xB7   UTC%+d   \xC2\xB7   %.3f, %.3f	Libur: %s   \xC2\xB7   UTC%+d   \xC2\xB7   %.3f, %.3f
+Built in: Malaysia %d-%d with state holidays, Indonesia %d-%d.\nLater years: downloaded when online, otherwise estimated.	Bawaan: Malaysia %d-%d dengan libur negeri, Indonesia %d-%d.\nTahun berikutnya: diunduh saat online, jika tidak diperkirakan.
+# --- Settings: prayer
+METHOD	METODE
+Asr	Ashar
+shadow length	panjang bayangan
+Safety minutes	Menit ihtiyat
+added to each time (ihtiyat)	ditambahkan ke tiap waktu (ihtiyat)
+Hijri correction	Koreksi Hijriah
+days, after the moon sighting	hari, setelah rukyat hilal
+Today in %s	Hari ini di %s
+# --- Settings: display + time
+24-hour clock	Format 24 jam
+Night clock	Jam malam
+stand-by clock after Isyak until Subuh	jam siaga setelah Isya sampai Subuh
+Photos when idle	Foto saat diam
+instead of Today, after 3 minutes	ganti Hari ini, setelah 3 menit
+Brightness	Kecerahan
+Language	Bahasa
+set from the internet (NTP)	diatur dari internet (NTP)
+no internet: set it here, it is lost after a power cut	tanpa internet: atur di sini, hilang saat listrik padam
+-1 d	-1 hr
++1 d	+1 hr
+-1 h	-1 j
++1 h	+1 j
+-1 m	-1 mnt
++1 m	+1 mnt
+# --- Settings: smart home
+Home Assistant address, e.g. http://192.168.0.30:8123	Alamat Home Assistant, mis. http://192.168.0.30:8123
+Long-lived access token (easier from the phone page)	Token akses jangka panjang (lebih mudah dari halaman HP)
+Name=host:port, e.g. NAS=192.168.0.20:5000	Nama=host:port, mis. NAS=192.168.0.20:5000
+Home Assistant address	Alamat Home Assistant
+not set	belum diatur
+Edit	Ubah
+Access token	Token akses
+NETWORK WATCH (TCP CHECK EVERY 30 S)	PANTAU JARINGAN (CEK TCP TIAP 30 DTK)
+Add a host	Tambah host
+# --- Settings: family + alerts
+Name (empty slot = not used)	Nama (kosong = tidak dipakai)
+School holidays	Libur sekolah
+%d of %d chosen: tap one to remove it	%d dari %d dipilih: ketuk untuk menghapus
+Tap to choose, up to %d schools (%d chosen)	Ketuk untuk memilih, maks. %d sekolah (%d dipilih)
+Off	Mati
+Public holidays only	Hanya hari libur
+Own school dates	Tanggal sekolah sendiri
+Typed on the phone page (Settings > School dates): any school, any year	Diketik di halaman HP (Pengaturan > Tanggal sekolah): sekolah apa saja, tahun apa saja
+FAMILY BOARD MEMBERS (TAP TO RENAME)	ANGGOTA PAPAN KELUARGA (KETUK UNTUK GANTI NAMA)
+(empty)	(kosong)
+Haze alert	Peringatan asap
+chime + red banner from this US AQI	bunyi + spanduk merah mulai US AQI ini
+Voice commands	Perintah suara
+wake word, engine and Google key: in the Voice app	kata pemicu, mesin dan kunci Google: di aplikasi Suara
+off  \xC2\xB7  shown in Calendar and Today	mati  \xC2\xB7  tampil di Kalender dan Hari ini
+Choose	Pilih
+# --- Settings: about
+LVGL 9.6  \xC2\xB7  ESP-IDF 6.1  \xC2\xB7  runs on its own	LVGL 9.6  \xC2\xB7  ESP-IDF 6.1  \xC2\xB7  berjalan mandiri
+%.1f of %.0f MB PSRAM free  \xC2\xB7  up %ud %uh	%.1f dari %.0f MB PSRAM bebas  \xC2\xB7  aktif %uh %uj
+Memory	Memori
+built in: Malaysia to %d, Indonesia to %d	bawaan: Malaysia s/d %d, Indonesia s/d %d
+Public holidays	Hari libur
+%d schools  \xC2\xB7  %s %s	%d sekolah  \xC2\xB7  %s %s
+from GitHub, updated	dari GitHub, diperbarui
+built in,	bawaan,
+School holiday list	Daftar libur sekolah
+Setup wizard	Panduan awal
+country, city, Wi-Fi, time: again from the start	negara, kota, Wi-Fi, waktu: ulang dari awal
+Run again	Ulangi
+# --- Setup wizard
+Welcome	Sambutan
+Country	Negara
+City	Kota
+Time	Waktu
+HomeDeck is a home display that runs on its own: prayer times, holidays, clock, Quran and more, without a phone. Four short steps.	HomeDeck adalah layar rumah yang berjalan mandiri: waktu sholat, hari libur, jam, Quran dan lainnya, tanpa HP. Empat langkah singkat.
+Where is this display?	Di mana layar ini?
+Sets public holidays, the prayer method and the time zone.	Menentukan hari libur, metode sholat dan zona waktu.
+JAKIM prayer times  \xC2\xB7  state holidays	Waktu sholat JAKIM  \xC2\xB7  libur negeri
+Kemenag prayer times  \xC2\xB7  cuti bersama	Waktu sholat Kemenag  \xC2\xB7  cuti bersama
+Your city in %s	Kota kamu di %s
+Chosen: %s  \xC2\xB7  holidays for %s	Dipilih: %s  \xC2\xB7  libur untuk %s
+Wi-Fi (optional)	Wi-Fi (opsional)
+For weather, air quality, Quran streaming and the exact time. Everything else works without it.	Untuk cuaca, kualitas udara, streaming Quran dan waktu yang tepat. Fitur lain jalan tanpa Wi-Fi.
+Date and time	Tanggal dan waktu
+Taken from the internet. Check and finish.	Diambil dari internet. Cek lalu selesai.
+No internet: set the time with the buttons.	Tanpa internet: atur waktu dengan tombol.
+-1 day	-1 hari
++1 day	+1 hari
+-1 min	-1 mnt
++1 min	+1 mnt
+Back	Kembali
+Skip	Lewati
+Next	Berikutnya
+Setup	Persiapan
+First start: country, city, Wi-Fi, time	Mulai pertama: negara, kota, Wi-Fi, waktu
+# --- Network watch
+%d min	%d mnt
+%d h %d min	%d j %d mnt
+%d day	%d hari
+%d days	%d hari
+Nothing to watch yet.	Belum ada yang dipantau.
+Add hosts on the phone page or in menuconfig.	Tambah host di halaman HP atau di menuconfig.
+%d of %d answering	%d dari %d menjawab
+checked every 30 s	dicek tiap 30 dtk
+no answer	tak menjawab
+up %s  \xC2\xB7  %d%% ok	aktif %s  \xC2\xB7  %d%% ok
+down %s  \xC2\xB7  %d%% ok	mati %s  \xC2\xB7  %d%% ok
+Network watch	Pantau jaringan
+Router, NAS, servers, SAP and the internet: up, speed, history	Router, NAS, server, SAP dan internet: status, kecepatan, riwayat
+# --- Smart home
+On \xC2\xB7 %d%%	Nyala \xC2\xB7 %d%%
+Speed %d	Kecepatan %d
+Cooling to %d\xC2\xB0	Dingin ke %d\xC2\xB0
+Open %d%%	Buka %d%%
+Closed	Tertutup
+Locked	Terkunci
+Unlocked	Tidak terkunci
+On	Nyala
+Home Assistant is not set up.	Home Assistant belum diatur.
+Add its address, a token and your devices in menuconfig > HomeDeck.	Tambah alamat, token dan perangkatnya di menuconfig > HomeDeck.
+Home control	Rumah pintar
+Lights, AC, fan, blinds, door lock and scenes via Home Assistant	Lampu, AC, kipas, tirai, kunci pintu dan adegan via Home Assistant
+Wi-Fi	Wi-Fi
+Apps	Aplikasi
