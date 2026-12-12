@@ -14,6 +14,13 @@ static const sbreak_t SB_ALICE_SMITH[] = {  // https://alice-smith.edu.my/join/t
     {20270209, 20270209, SB_DAY, 0, "Staff training day"},
     {20270310, 20270330, SB_BREAK, 0, "Term break"},
     {20270703, 20270822, SB_LONG, 0, "Summer holidays"},
+    {20271022, 20271031, SB_HALF, 0, "Half term"},
+    {20271101, 20271101, SB_DAY, 0, "Staff training day"},
+    {20271211, 20280103, SB_LONG, 0, "Christmas holidays"},
+    {20280122, 20280130, SB_BREAK, 0, "Chinese New Year break"},
+    {20280226, 20280301, SB_BREAK, 0, "Hari Raya break"},
+    {20280405, 20280418, SB_BREAK, 0, "Term break"},
+    {20280708, 20280822, SB_LONG, 1, "Summer holidays"},
 };
 static const sbreak_t SB_BSKL[] = {  // https://www.nordangliaeducation.com/our-schools/malaysia/kuala-lumpur/british-international/our-school/term-dates
     {20261003, 20261011, SB_HALF, 0, "Half term"},
@@ -39,7 +46,7 @@ static const sbreak_t SB_IMPERIAL[] = {  // https://imperial.edu.my/wp-content/u
     {20270529, 20270608, SB_HALF, 0, "Mid-term holiday"},
     {20270723, 20270831, SB_LONG, 0, "Year-end holiday"},
 };
-static const sbreak_t SB_ELC_SB[] = {  // https://www.elc.edu.my/wp-content/uploads/2026/11/SB-elc-Calendar-2026-27-v-Nov26.pdf
+static const sbreak_t SB_ELC_SB[] = {  // https://www.elc.edu.my/wp-content/uploads/2026/07/SB-elc-Calendar-2027-28-v-May26.pdf
     {20260901, 20260901, SB_DAY, 0, "Admin day"},
     {20261016, 20261020, SB_HALF, 0, "Term break"},
     {20261106, 20261110, SB_BREAK, 0, "Deepavali break"},
@@ -48,7 +55,15 @@ static const sbreak_t SB_ELC_SB[] = {  // https://www.elc.edu.my/wp-content/uplo
     {20270305, 20270314, SB_HALF, 0, "Term break"},
     {20270409, 20270425, SB_BREAK, 0, "Term break"},
     {20270604, 20270608, SB_BREAK, 0, "Term break"},
-    {20270716, 20270907, SB_LONG, 1, "Summer holidays"},
+    {20270716, 20270831, SB_LONG, 0, "Summer holidays"},
+    {20271015, 20271015, SB_DAY, 0, "Admin day"},
+    {20271027, 20271031, SB_HALF, 0, "Term break"},
+    {20271203, 20280104, SB_LONG, 0, "Year-end holidays"},
+    {20280122, 20280130, SB_BREAK, 0, "Chinese New Year break"},
+    {20280226, 20280305, SB_HALF, 0, "Hari Raya break"},
+    {20280407, 20280423, SB_BREAK, 0, "Term break"},
+    {20280506, 20280509, SB_BREAK, 0, "Term break"},
+    {20280714, 20280905, SB_LONG, 1, "Summer holidays"},
 };
 static const sbreak_t SB_IMAS[] = {  // https://imas.edu.my/admission/academic-calendar/
     {20261110, 20261110, SB_DAY, 0, "Deepavali in lieu"},
@@ -70,11 +85,11 @@ static const sbreak_t SB_SPECTRUM[] = {  // https://spectrumiis.edu.my/admission
 
 const school_t SCHOOLS_BUILTIN[] = {
     {"jakarta", "Sekolah negeri DKI Jakarta", "Jakarta", "DKI Jakarta", "Kalender pendidikan Disdik DKI 2026/2027", "2026/2027", COUNTRY_ID, SB_JAKARTA, (int)(sizeof SB_JAKARTA / sizeof SB_JAKARTA[0])},
-    {"alice-smith", "The Alice Smith School", "Alice Smith", "Kuala Lumpur", "British  \xC2\xB7  term dates 2026-27", "2026-27", COUNTRY_MY, SB_ALICE_SMITH, (int)(sizeof SB_ALICE_SMITH / sizeof SB_ALICE_SMITH[0])},
+    {"alice-smith", "The Alice Smith School", "Alice Smith", "Kuala Lumpur", "British  \xC2\xB7  term dates 2027-28", "2027-28", COUNTRY_MY, SB_ALICE_SMITH, (int)(sizeof SB_ALICE_SMITH / sizeof SB_ALICE_SMITH[0])},
     {"bskl", "British International School KL", "BSKL", "Petaling Jaya", "British  \xC2\xB7  term dates 2026-27", "2026-27", COUNTRY_MY, SB_BSKL, (int)(sizeof SB_BSKL / sizeof SB_BSKL[0])},
     {"epsom", "Epsom College in Malaysia", "Epsom", "Negeri Sembilan", "British boarding  \xC2\xB7  term dates 2026-27", "2026-27", COUNTRY_MY, SB_EPSOM, (int)(sizeof SB_EPSOM / sizeof SB_EPSOM[0])},
     {"imperial", "Imperial International School", "Imperial", "Perak", "British  \xC2\xB7  calendar 2026-27", "2026-27", COUNTRY_MY, SB_IMPERIAL, (int)(sizeof SB_IMPERIAL / sizeof SB_IMPERIAL[0])},
-    {"elc-sb", "elc International School", "elc", "Sungai Buloh", "Cambridge  \xC2\xB7  calendar 2026-27", "2026-27", COUNTRY_MY, SB_ELC_SB, (int)(sizeof SB_ELC_SB / sizeof SB_ELC_SB[0])},
+    {"elc-sb", "elc International School", "elc", "Sungai Buloh", "Cambridge  \xC2\xB7  calendar 2027-28", "2027-28", COUNTRY_MY, SB_ELC_SB, (int)(sizeof SB_ELC_SB / sizeof SB_ELC_SB[0])},
     {"imas", "IMAS International School", "IMAS", "Putrajaya", "Arabic + international  \xC2\xB7  calendar 2026-27", "2026-27", COUNTRY_MY, SB_IMAS, (int)(sizeof SB_IMAS / sizeof SB_IMAS[0])},
     {"spectrum", "Spectrum International School", "Spectrum", "Putrajaya / KL", "Cambridge + AIQ  \xC2\xB7  calendar 2026-27", "2026-27", COUNTRY_MY, SB_SPECTRUM, (int)(sizeof SB_SPECTRUM / sizeof SB_SPECTRUM[0])},
 };

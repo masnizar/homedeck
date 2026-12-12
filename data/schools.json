@@ -22,9 +22,9 @@
    "name": "The Alice Smith School",
    "short": "Alice Smith",
    "place": "Kuala Lumpur",
-   "note": "British  ·  term dates 2026-27",
+   "note": "British  ·  term dates 2027-28",
    "country": "MY",
-   "year": "2026-27",
+   "year": "2027-28",
    "source": "https://alice-smith.edu.my/join/term-dates",
    "watch": {"page": "https://alice-smith.edu.my/join/term-dates", "reader": "terms", "order": "date_label"},
    "breaks": [
@@ -34,7 +34,14 @@
     {"from": "2027-02-05", "to": "2027-02-05", "kind": "day", "name": "Chinese New Year Eve"},
     {"from": "2027-02-09", "to": "2027-02-09", "kind": "day", "name": "Staff training day"},
     {"from": "2027-03-10", "to": "2027-03-30", "kind": "break", "name": "Term break"},
-    {"from": "2027-07-03", "to": "2027-08-22", "kind": "long", "name": "Summer holidays"}
+    {"from": "2027-07-03", "to": "2027-08-22", "kind": "long", "name": "Summer holidays"},
+    {"from": "2027-10-22", "to": "2027-10-31", "kind": "half", "name": "Half term"},
+    {"from": "2027-11-01", "to": "2027-11-01", "kind": "day", "name": "Staff training day"},
+    {"from": "2027-12-11", "to": "2028-01-03", "kind": "long", "name": "Christmas holidays"},
+    {"from": "2028-01-22", "to": "2028-01-30", "kind": "break", "name": "Chinese New Year break"},
+    {"from": "2028-02-26", "to": "2028-03-01", "kind": "break", "name": "Hari Raya break"},
+    {"from": "2028-04-05", "to": "2028-04-18", "kind": "break", "name": "Term break"},
+    {"from": "2028-07-08", "to": "2028-08-22", "kind": "long", "name": "Summer holidays", "tentative": true}
    ]
   },
   {
@@ -100,12 +107,12 @@
    "name": "elc International School",
    "short": "elc",
    "place": "Sungai Buloh",
-   "note": "Cambridge  ·  calendar 2026-27",
+   "note": "Cambridge  ·  calendar 2027-28",
    "country": "MY",
-   "year": "2026-27",
-   "source": "https://www.elc.edu.my/wp-content/uploads/2026/11/SB-elc-Calendar-2026-27-v-Nov26.pdf",
+   "year": "2027-28",
+   "source": "https://www.elc.edu.my/wp-content/uploads/2026/07/SB-elc-Calendar-2027-28-v-May26.pdf",
    "watch": {"page": "https://www.elc.edu.my/sungai-buloh-calendar/"},
-   "source_sha": "279ba49485a5b0a6",
+   "source_sha": "3636da411ed10c9a",
    "breaks": [
     {"from": "2026-09-01", "to": "2026-09-01", "kind": "day", "name": "Admin day"},
     {"from": "2026-10-16", "to": "2026-10-20", "kind": "half", "name": "Term break"},
@@ -115,7 +122,15 @@
     {"from": "2027-03-05", "to": "2027-03-14", "kind": "half", "name": "Term break"},
     {"from": "2027-04-09", "to": "2027-04-25", "kind": "break", "name": "Term break"},
     {"from": "2027-06-04", "to": "2027-06-08", "kind": "break", "name": "Term break"},
-    {"from": "2027-07-16", "to": "2027-09-07", "kind": "long", "name": "Summer holidays", "tentative": true}
+    {"from": "2027-07-16", "to": "2027-08-31", "kind": "long", "name": "Summer holidays"},
+    {"from": "2027-10-15", "to": "2027-10-15", "kind": "day", "name": "Admin day"},
+    {"from": "2027-10-27", "to": "2027-10-31", "kind": "half", "name": "Term break"},
+    {"from": "2027-12-03", "to": "2028-01-04", "kind": "long", "name": "Year-end holidays"},
+    {"from": "2028-01-22", "to": "2028-01-30", "kind": "break", "name": "Chinese New Year break"},
+    {"from": "2028-02-26", "to": "2028-03-05", "kind": "half", "name": "Hari Raya break"},
+    {"from": "2028-04-07", "to": "2028-04-23", "kind": "break", "name": "Term break"},
+    {"from": "2028-05-06", "to": "2028-05-09", "kind": "break", "name": "Term break"},
+    {"from": "2028-07-14", "to": "2028-09-05", "kind": "long", "name": "Summer holidays", "tentative": true}
    ]
   },
   {
