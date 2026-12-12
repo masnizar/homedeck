@@ -24,7 +24,7 @@ static settings_t s_set = {
     .voice_on = true, .aq_alert = 150, .phone_access = true, .wifi_ssid = "HomeNet-5G",
     .ha_url = "http://192.168.0.30:8123", .ha_token = "sample",
     .watch = "Router=192.168.0.1:80;ESXi=https://192.168.0.20;SAP=http://192.168.0.50:8000/sap/public/ping;"
-             "NAS=192.168.0.20:5000;Internet=1.1.1.1:53;Printer=192.168.0.31:631",
+             "NAS=192.168.0.21:5000;Internet=1.1.1.1:53;Printer=192.168.0.31:631",
     .family = {"Ayah", "Ibu", "Aisyah", "Adam"},
     .school = {"jakarta", "imas", "spectrum"},
     .alarm = {{true, 0x3E, -1, 6 * 60 + 15, 0, ALARM_CHIME, "School days"},
@@ -359,6 +359,62 @@ int svc_watch(watch_t *o, int max) {
         x->ms = x->up ? x->hist[29] : -1;
     }
     return n;
+}
+
+// ---------- speed test: a made-up run of about 20 s (ping 2 s, download 9 s, upload 9 s) ----------
+static speed_t s_speed;
+static bool s_speed_on;
+static uint32_t s_speed_t0;
+static void speed_seed(void) {   // three earlier tests, so the history is not empty
+    static const speed_result_t H[] = {
+        {-2 * 3600, 11.2f, 2.1f, 47.6f, 21.9f}, {-26 * 3600, 12.8f, 3.4f, 44.1f, 20.3f}, {-3 * 86400, 10.4f, 1.8f, 49.0f, 22.7f}};
+    for (int i = 0; i < 3; i++) {
+        s_speed.hist[i] = H[i];
+        s_speed.hist[i].when = sim_utc + H[i].when;
+    }
+    s_speed.nhist = 3;
+    snprintf(s_speed.server, sizeof s_speed.server, "KUL");
+}
+void svc_speed_start(void) {
+    if (s_speed_on) return;
+    if (!s_speed.nhist) speed_seed();
+    s_speed_on = true;
+    s_speed_t0 = sim_ms;
+    memset(&s_speed.cur, 0, sizeof s_speed.cur);
+    s_speed.cur.when = sim_utc;
+    s_speed.err = SPEED_ERR_NONE;
+}
+void svc_speed(speed_t *o) {
+    if (!s_speed.nhist) speed_seed();
+    if (s_speed_on) {
+        uint32_t t = sim_ms - s_speed_t0;
+        float w = 0.85f + 0.15f * sinf((float)t / 370.0f) * sinf((float)t / 1130.0f);   // a speed that moves a little
+        speed_result_t *c = &s_speed.cur;
+        if (t < 2000) {
+            s_speed.state = SPEED_PING;
+            s_speed.now_mbps = 0;
+        } else if (t < 11000) {
+            s_speed.state = SPEED_DOWN;
+            c->ping_ms = 11.6f, c->jitter_ms = 2.4f;
+            float ramp = t < 3500 ? (float)(t - 2000) / 1500.0f : 1.0f;
+            s_speed.now_mbps = 48.3f * ramp * w;
+        } else if (t < 20000) {
+            s_speed.state = SPEED_UP;
+            c->down_mbps = 46.8f;
+            float ramp = t < 12500 ? (float)(t - 11000) / 1500.0f : 1.0f;
+            s_speed.now_mbps = 22.4f * ramp * w;
+        } else {
+            c->up_mbps = 21.5f;
+            s_speed.state = SPEED_DONE;
+            s_speed.now_mbps = 0;
+            s_speed_on = false;
+            memmove(&s_speed.hist[1], &s_speed.hist[0], sizeof s_speed.hist[0] * (SPEED_HIST - 1));
+            s_speed.hist[0] = *c;
+            if (s_speed.nhist < SPEED_HIST) s_speed.nhist++;
+        }
+        s_speed.pct = t >= 20000 ? 100 : (int)(t / 200);
+    }
+    *o = s_speed;
 }
 
 void svc_beep(int kind) { (void)kind; }

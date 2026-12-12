@@ -72,7 +72,8 @@ void photo_show_sources(void);
 void night_next_face(void);               // simulator screenshots
 void setup_show_step(int step);
 void settings_school_picker(void);
-void settings_open_section(int section);   // 0 Wi-Fi + phone, 1 location, 2 prayer, 3 display + language, 4 smart home, 5 family + alerts, 6 about
+void netwatch_view(int view);             // Network watch page: 0 hosts, 1 speed test (simulator screenshots)
+void settings_open_section(int section);  // 0 Wi-Fi + phone, 1 location, 2 prayer, 3 display + language, 4 smart home, 5 family + alerts, 6 about
 const char *region_name(void);           // "Malaysia, Selangor"
 const char *aqi_label(int aqi);
 uint32_t aqi_color(int aqi);           // Photo frame: open the Sources panel (simulator screenshots)

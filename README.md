@@ -16,6 +16,27 @@ Simulator options: `--time 2026-12-12T19:55 --speed 60 --app prayer` (start time
 first app). Needs `pip install ziglang pillow`; SDL2 is in `sim/third_party`. The first build compiles all of
 LVGL (about 9 minutes); later builds only recompile changed files.
 
+## Screenshots
+
+From the simulator (`python sim/build.py --shots`), the same code that runs on the display.
+
+| | |
+|---|---|
+| ![Today](docs/screens/home.png) | ![Clock](docs/screens/clock.png) |
+| **Today**: time, Hijri date, next prayer, weather, holidays | **Clock**: world clocks and alarms |
+| ![Prayer times](docs/screens/prayer.png) | ![Calendar](docs/screens/calendar.png) |
+| **Prayer times** with qibla and the next days | **Calendar**: public and school holidays |
+| ![Weather](docs/screens/weather.png) | ![Air quality](docs/screens/air.png) |
+| **Weather**: now, 24 hours, 7 days | **Air quality** with haze alert |
+| ![Photo frame](docs/screens/photos.png) | ![Family board](docs/screens/family.png) |
+| **Photo frame** | **Family board**: notes, chores, shopping |
+| ![Network watch](docs/screens/netwatch.png) | ![Internet speed test](docs/screens/netwatch-speed.png) |
+| **Network watch**: servers and the internet | **Internet speed test** |
+| ![Night clock](docs/screens/night-analog.png) | ![Settings](docs/screens/settings-display.png) |
+| **Night clock** (5 faces, 4 colours) | **Settings**: display and language |
+| ![Today in Bahasa Indonesia](docs/screens/home-id.png) | ![Speed test in Bahasa Indonesia](docs/screens/netwatch-speed-id.png) |
+| The screen in **Bahasa Indonesia** | |
+
 ## Runs on its own
 
 HomeDeck is its own small operating system for the board: nothing needs a phone or an app.
@@ -58,7 +79,7 @@ HomeDeck is its own small operating system for the board: nothing needs a phone 
 | Tennis today | ATP + WTA matches of the day from ESPN's public scoreboard JSON (live, upcoming, results), every minute while open and live | fictional matches |
 | Timer | presets 1-45 min, chime | real |
 | Markets | **no source wired on the device yet** | sample |
-| Network watch | Every 30 s, up to 6 hosts: TCP connect (`Name=host:port`, `Name=https://host` such as ESXi) or a page that must answer (`Name=http://host:8000/sap/public/ping` for SAP); last 30 results, up/down since, HTTP error shown | ESXi, SAP + sample hosts |
+| Network watch | Every 30 s, up to 6 hosts: TCP connect (`Name=host:port`, `Name=https://host` such as ESXi) or a page that must answer (`Name=http://host:8000/sap/public/ping` for SAP); last 30 results, up/down since, HTTP error shown. **Speed test** page: ping + jitter, download, upload against Cloudflare's speed test servers (about 20 s, as fast as the display's own Wi-Fi allows), last 6 results kept | ESXi, SAP + sample hosts; a made-up speed test |
 | Night clock | stand-by clock after Isyak + 1 h: 5 faces (big digits, analog, stacked hours/minutes with date and weather, prayer ring, words); swipe up/down = face, left/right = colour (red, amber, white, teal); slow drift against burn-in | real |
 | Status | Wi-Fi, IP, uptime, RAM, PSRAM, chip temperature | sample |
 | Settings | Wi-Fi + phone, location + holidays, prayer method, display + time, smart home, family + alerts, about | real |
@@ -90,11 +111,11 @@ The school list is one file, `data/schools.json` (school year 2026-27, from each
 | School | Source |
 |---|---|
 | Sekolah negeri DKI Jakarta | Keputusan Kadisdik DKI No. 346 Tahun 2026 (via detik.com and presenq.com; official PDF not read): libur semester 19 Dec - 2 Jan, 26 Jun - 10 Jul |
-| The Alice Smith School, Kuala Lumpur | alice-smith.edu.my/join/term-dates (summer end from the 2027-28 PDF) |
+| The Alice Smith School, Kuala Lumpur | alice-smith.edu.my/join/term-dates (2026-27) + Academic Calendar 2027-2028 (PDF) |
 | British International School KL, Petaling Jaya | nordangliaeducation.com term dates page |
 | Epsom College in Malaysia, Negeri Sembilan | ECM Term Dates 2026-27 (PDF) |
 | Imperial International School, Perak | 2026-2027 IIS School Calendar (PDF) |
-| elc International School, Sungai Buloh | Academic Calendar 2026-2027 SB campus (PDF, version Nov 2026) |
+| elc International School, Sungai Buloh | Academic Calendar 2026-2027 SB campus (PDF, version Nov 2026) + 2027-2028 (PDF, version May 2026) |
 | IMAS International School, Putrajaya | imas.edu.my academic calendar 2026-2027, primary + secondary (PDF) |
 | Spectrum International School, Putrajaya / KL | spectrumiis.edu.my Academic Year Calendar 2026/2027 (PDF) |
 
@@ -205,10 +226,12 @@ firmware/
                            net_fetch (Wi-Fi + hotspot, NTP, Open-Meteo weather + air, holidays,
                            Home Assistant, network watch, ESPN tennis), schools_dl (schools.json),
                            sound (ES8389 tones, azan WAV, PCM for the Quran), photo (SD + Google Photos
-                           Picker, esp_jpeg), family (NVS + phone page: board, photos, settings), quran (esp_audio_codec MP3)
+                           Picker, esp_jpeg), family (NVS + phone page: board, photos, settings), quran (esp_audio_codec MP3),
+                           speedtest (Cloudflare ping / download / upload)
 sim/                       lv_conf.h, svc_sim.c (sample data), sim_main.c (SDL), web_main.c (wasm), build.py
 tools/make_fonts.py        Barlow (OFL) + Lucide icons (ISC) -> LVGL fonts
 tools/make_holidays.py     ecentral + Google holiday calendars -> holidays_data.c
+docs/screens/              screenshots for this page
 tools/make_lang.py         tools/lang/id/*.tsv (Bahasa Indonesia) -> lang_id.c, missing-text report
 tools/make_schools.py      data/schools.json (school holidays) -> checked + school_data.c
 tools/school_watch.py      monthly check of the schools' pages (GitHub job), test_school_watch.py + tests/
@@ -237,3 +260,5 @@ third_party/lvgl-9.6.0     LVGL for the simulator (the device gets it from the c
 - Phone page has no login: anyone on the home Wi-Fi (or the hotspot) can use it; it can be switched off.
 - Wi-Fi password and the HA token are stored in NVS unencrypted (no flash encryption set up).
 - Ethernet is not started yet (PHY pins not in the board files).
+- The speed test (firmware/main/speedtest.c) has not run on the board yet: the numbers are limited by the
+  display's Wi-Fi and TLS on the ESP32, so expect less than a phone on the same network.

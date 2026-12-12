@@ -155,6 +155,13 @@ static int shots(const char *dir, int64_t start) {
             alarm_stop();
             svc_settings()->alarm[0].on = true;
         }
+        if (a == &APP_NET) {   // the speed test page: the last result, then a test half way
+            netwatch_view(1);
+            snap(d, dir, "netwatch-speed", 300);
+            svc_speed_start();
+            snap(d, dir, "netwatch-speed-run", 5200);
+            netwatch_view(0);
+        }
         if (a == &APP_VOICE) {
             voice_options(0);
             snap(d, dir, "voice-options", 300);

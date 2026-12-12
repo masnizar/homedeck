@@ -216,6 +216,28 @@ int svc_watch(watch_t *out, int max);
 // certificates (ESXi, SAP) cannot be checked. Fills name/host/port/path; returns false when the entry is not valid.
 bool watch_parse(const char *entry, watch_t *w);
 
+// ---------- internet speed test (speed.cloudflare.com: ping, then download, then upload, ~20 s) ----------
+enum { SPEED_IDLE, SPEED_PING, SPEED_DOWN, SPEED_UP, SPEED_DONE, SPEED_FAIL };
+enum { SPEED_ERR_NONE, SPEED_ERR_WIFI, SPEED_ERR_SERVER, SPEED_ERR_BROKEN };
+#define SPEED_HIST 6
+typedef struct {
+    int64_t when;                   // UTC when it ran
+    float ping_ms, jitter_ms;
+    float down_mbps, up_mbps;       // megabits per second
+} speed_result_t;
+typedef struct {
+    int state;                      // SPEED_*
+    int err;                        // SPEED_ERR_* when state is SPEED_FAIL
+    int pct;                        // progress of the whole test, 0..100
+    float now_mbps;                 // live speed of the phase that runs (download or upload)
+    speed_result_t cur;             // the test that runs (or ran): values appear as phases finish
+    char server[24];                // Cloudflare data centre that answered, such as "KUL"
+    speed_result_t hist[SPEED_HIST];   // finished tests, newest first (kept after a restart)
+    int nhist;
+} speed_t;
+void svc_speed(speed_t *out);
+void svc_speed_start(void);         // ignored while a test runs
+
 // ---------- photo frame (SD card /sdcard/photos and pictures picked in Google Photos) ----------
 typedef struct {
     int count;                      // photos ready to show

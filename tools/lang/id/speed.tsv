@@ -1,0 +1,25 @@
+Hosts	Host
+Speed test	Tes kecepatan
+Internet speed	Kecepatan internet
+Earlier tests	Tes sebelumnya
+Down	Unduh
+Up	Unggah
+None yet.	Belum ada.
+Ping	Ping
+Download	Unduh
+Upload	Unggah
+Measuring ping...	Mengukur ping...
+Measuring download...	Mengukur kecepatan unduh...
+Measuring upload...	Mengukur kecepatan unggah...
+Test failed: %s	Tes gagal: %s
+no Wi-Fi	tidak ada Wi-Fi
+the test server does not answer	server tes tidak menjawab
+the connection broke off	koneksi terputus
+%s  \xC2\xB7  Cloudflare %s	%s  \xC2\xB7  Cloudflare %s
+Not tested yet. A test takes about 20 s.	Belum pernah dites. Satu tes sekitar 20 detik.
+Testing...	Sedang dites...
+Test again	Tes lagi
+Start test	Mulai tes
+jitter %.0f ms	jitter %.0f ms
+measuring...	mengukur...
+Measured by the display over its own Wi-Fi. A phone or a PC on a cable may get more.	Diukur oleh layar ini lewat Wi-Fi-nya sendiri. HP atau PC berkabel bisa mendapat lebih cepat.
